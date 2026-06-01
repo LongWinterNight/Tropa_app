@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сводный дизайн-документ — «Тропа» (Telegram Mini App)</title>
+<style>
+  :root{
+    --bg:#ffffff; --fg:#1f2328; --muted:#656d76; --line:#d0d7de;
+    --soft:#f6f8fa; --accent:#1f6feb; --accent-soft:#ddf4ff;
+    --th:#f0f3f6; --code-bg:#f6f8fa; --max:880px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1117; --fg:#e6edf3; --muted:#9198a1; --line:#30363d;
+      --soft:#161b22; --accent:#4493f8; --accent-soft:#11233f;
+      --th:#161b22; --code-bg:#161b22;
+    }
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--bg); color:var(--fg);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.6; font-size:16px;
+  }
+  .layout{display:flex; gap:32px; max-width:1240px; margin:0 auto; padding:24px;}
+  /* TOC sidebar */
+  nav.toc{
+    position:sticky; top:24px; align-self:flex-start;
+    width:300px; flex:0 0 300px; max-height:calc(100vh - 48px);
+    overflow:auto; font-size:14px; padding:16px;
+    border:1px solid var(--line); border-radius:10px; background:var(--soft);
+  }
+  nav.toc h2{font-size:13px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin:0 0 10px;}
+  nav.toc ul{list-style:none; margin:0; padding:0;}
+  nav.toc li{margin:2px 0;}
+  nav.toc a{color:var(--fg); text-decoration:none; display:block; padding:4px 8px; border-radius:6px;}
+  nav.toc a:hover{background:var(--accent-soft); color:var(--accent);}
+  nav.toc .lvl2{padding-left:14px; color:var(--muted); font-size:13px;}
+  main{flex:1 1 auto; min-width:0; max-width:var(--max);}
+  /* doc meta */
+  .doc-meta{
+    border:1px solid var(--line); border-left:4px solid var(--accent);
+    background:var(--soft); border-radius:8px; padding:16px 18px; margin:0 0 28px; font-size:15px;
+  }
+  .doc-meta ol{margin:8px 0; padding-left:22px;}
+  h1{font-size:30px; line-height:1.25; margin:0 0 8px; padding-bottom:12px; border-bottom:2px solid var(--line);}
+  h1.part{margin-top:56px; font-size:26px; color:var(--accent);}
+  h2{font-size:21px; margin:34px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--line);}
+  h3{font-size:17px; margin:22px 0 8px;}
+  p{margin:10px 0;}
+  a{color:var(--accent);}
+  ul,ol{padding-left:24px;} li{margin:4px 0;}
+  blockquote{
+    margin:14px 0; padding:8px 16px; color:var(--muted);
+    border-left:4px solid var(--line); background:var(--soft); border-radius:0 6px 6px 0;
+  }
+  code{background:var(--code-bg); padding:2px 6px; border-radius:5px; font-size:.88em;
+    font-family:ui-monospace,SFMono-Regular,"SF Mono",Consolas,"Liberation Mono",monospace;}
+  pre{
+    background:var(--code-bg); border:1px solid var(--line); border-radius:8px;
+    padding:16px; overflow:auto; font-size:13.5px; line-height:1.45;
+    font-family:ui-monospace,SFMono-Regular,"SF Mono",Consolas,"Liberation Mono",monospace;
+  }
+  pre code{background:none; padding:0;}
+  .table-wrap{overflow-x:auto; margin:14px 0;}
+  table{border-collapse:collapse; width:100%; font-size:14.5px;}
+  th,td{border:1px solid var(--line); padding:8px 11px; text-align:left; vertical-align:top;}
+  th{background:var(--th); font-weight:600;}
+  tbody tr:nth-child(even){background:var(--soft);}
+  hr{border:none; border-top:1px solid var(--line); margin:30px 0;}
+  hr.major{border-top:3px double var(--line); margin:44px 0;}
+  .pill{display:inline-block; font-size:12px; padding:2px 9px; border-radius:999px;
+    background:var(--accent-soft); color:var(--accent); border:1px solid var(--line); margin:2px 4px 2px 0;}
+  footer{max-width:1240px; margin:40px auto 0; padding:20px 24px; color:var(--muted);
+    font-size:13px; border-top:1px solid var(--line);}
+  @media (max-width:900px){
+    .layout{flex-direction:column; padding:16px;}
+    nav.toc{position:static; width:auto; flex:none; max-height:none;}
+    main{max-width:none;}
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+<nav class="toc" aria-label="Оглавление">
+  <h2>Оглавление</h2>
+  <ul>
+    <li><a href="#part1"><b>Часть 1 · Дизайн-требования</b></a></li>
+    <li><a class="lvl2" href="#p1-1">1. Принципы дизайна</a></li>
+    <li><a class="lvl2" href="#p1-2">2. Карта экранов</a></li>
+    <li><a class="lvl2" href="#p1-3">3. Навигационная модель</a></li>
+    <li><a class="lvl2" href="#p1-4">4. Компоненты варфрейма</a></li>
+    <li><a class="lvl2" href="#p1-5">5. Состояния экранов</a></li>
+    <li><a class="lvl2" href="#p1-6">6. Контент и данные</a></li>
+    <li><a class="lvl2" href="#p1-7">7. Доступность</a></li>
+    <li><a class="lvl2" href="#p1-8">8. Что НЕ входит</a></li>
+    <li><a class="lvl2" href="#p1-9">9. Артефакты стадии</a></li>
+    <li><a href="#part2"><b>Часть 2 · CJM — Гид</b></a></li>
+    <li><a href="#part3"><b>Часть 3 · CJM — Участник</b></a></li>
+  </ul>
+</nav>
+
+<main>
+  <h1>Сводный дизайн-документ — «Тропа» (Telegram Mini App)</h1>
+
+  <div class="doc-meta">
+    <strong>Консолидированный документ.</strong> Объединяет три источника стадии
+    <strong>дизайн-требований / интерактивного варфрейма</strong>:
+    <ol>
+      <li><a href="#part1">01 · Дизайн-требования</a> — <code>@frontend-architect</code>, <code>/sc:design</code></li>
+      <li><a href="#part2">CJM · Гид</a> — <code>@requirements-analyst</code></li>
+      <li><a href="#part3">CJM · Участник</a> — <code>@requirements-analyst</code></li>
+    </ol>
+    <span class="pill">Продукт: «Тропа» (Telegram Mini App)</span>
+    <span class="pill">Версия дизайна: 0.1</span>
+    <span class="pill">Стадия: варфрейм (low-fi)</span><br>
+    Исходники: <code>01_Дизайн-требования.md</code> · <code>02_CJM_Гид.md</code> · <code>03_CJM_Участник.md</code>.<br>
+    Связанное: <a href="../05_BRD.md">BRD</a> · <a href="../04_Монетизация_и_JTBD.md">Монетизация и JTBD</a> · <a href="../Дизайн-система/">Дизайн-система</a>.
+  </div>
+
+  <hr class="major">
+
+  <!-- ================= ЧАСТЬ 1 ================= -->
+  <h1 class="part" id="part1">Часть 1 · Дизайн-требования (стадия варфреймов)</h1>
+  <p><strong>Роль: @frontend-architect</strong> · команда: <code>/sc:design</code> · продукт: «Тропа» (Telegram Mini App) · версия: 0.1</p>
+  <blockquote>Требования к дизайну на стадии <strong>интерактивного варфрейма</strong> (низкая детализация). Цель стадии — зафиксировать структуру экранов, навигацию и логику до перехода к UI. Реализует CJM (<a href="#part2">гид</a> / <a href="#part3">участник</a>) и MVP-скоуп из <a href="../05_BRD.md">BRD</a>.</blockquote>
+
+  <h2 id="p1-1">1. Принципы дизайна (этой стадии)</h2>
+  <ol>
+    <li><strong>Простота прежде всего.</strong> Низкая когнитивная нагрузка, одно ключевое действие на экран. Нет «тяжёлых» функций и перегруженных экранов.</li>
+    <li><strong>Понятно за 5 секунд</strong> (принцип Думона). При входе участнику ясно «что собрать и что делать».</li>
+    <li><strong>Без анимаций.</strong> Переходы мгновенные. Никакого декора — только структура и иерархия. Это варфрейм, не UI.</li>
+    <li><strong>Нативность Telegram.</strong> Используем паттерны TMA: <code>MainButton</code>, <code>BackButton</code>, темизация, боттом-шиты. Не изобретаем своё.</li>
+    <li><strong>Mobile-first.</strong> Базовая ширина 390px (типовой клиент Telegram). Тач-таргеты ≥ 44px.</li>
+    <li><strong>Вход без трения.</strong> Личность из <code>initData</code> — никаких форм регистрации/паролей.</li>
+    <li><strong>Серый wireframe-язык.</strong> Только оттенки серого, плейсхолдеры медиа — заштрихованные блоки. Цвет и бренд появятся на UI-стадии в <a href="../Дизайн-система/">Дизайн-системе</a>.</li>
+  </ol>
+
+  <h2 id="p1-2">2. Карта экранов (Screen inventory)</h2>
+  <h3>Общие</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>ID</th><th>Экран</th><th>Назначение</th></tr></thead>
+    <tbody><tr><td>S0</td><td>Каркас (phone frame + topbar + tabbar)</td><td>Контейнер мини-аппа</td></tr></tbody>
+  </table></div>
+  <h3>Участник (Participant)</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>ID</th><th>Экран</th><th>Ключевое действие</th></tr></thead>
+    <tbody>
+      <tr><td>P1</td><td>Вход / Join</td><td>«Присоединиться к походу»</td></tr>
+      <tr><td>P2</td><td>Обзор похода</td><td>Понять, что за поход + перейти к чек-листу</td></tr>
+      <tr><td>P3</td><td>Чек-лист</td><td>Отметить статус снаряжения</td></tr>
+      <tr><td>P4</td><td>Карточка снаряжения (sheet)</td><td>Понять, что покупать</td></tr>
+      <tr><td>P5</td><td>Маршрут (v1.1)</td><td>Изучить этапы и точки</td></tr>
+      <tr><td>P6</td><td>Билеты (v1.1)</td><td>Настроить алерт / купить</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Гид (Guide)</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>ID</th><th>Экран</th><th>Ключевое действие</th></tr></thead>
+    <tbody>
+      <tr><td>G1</td><td>Создание похода (мастер)</td><td>Создать поход и получить ссылку</td></tr>
+      <tr><td>G2</td><td>Сводка готовности</td><td>Увидеть готовность группы / пингануть</td></tr>
+      <tr><td>G3</td><td>Чек-лист (вид гида)</td><td>Управлять пунктами шаблона</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="p1-3">3. Навигационная модель</h2>
+  <pre><code>БОТ ──startapp=&lt;tripId&gt;──▶ P1 Вход
+                              │ «Присоединиться»
+                              ▼
+                         P2 Обзор похода ──tabs──┬── Чек-лист (P3) ──▶ Карточка (P4, sheet)
+                                                 ├── Маршрут (P5)
+                                                 └── Билеты (P6)
+
+ГИД: бот ▶ G1 Создание ──готово──▶ share-ссылка
+         гид открывает поход ▶ G2 Сводка готовности ⇄ G3 Чек-лист (вид гида)</code></pre>
+  <ul>
+    <li>Навигация по основным разделам похода — <strong>табы</strong> (Обзор / Чек-лист / Маршрут / Билеты).</li>
+    <li>Внутри — нативная <code>BackButton</code> Telegram.</li>
+    <li>Главное действие экрана — <code>MainButton</code> (зафиксирована снизу).</li>
+    <li>Карточка снаряжения — <strong>боттом-шит</strong> поверх чек-листа (без ухода с экрана).</li>
+  </ul>
+
+  <h2 id="p1-4">4. Компоненты варфрейма (low-fi kit)</h2>
+  <p>Минимальный набор примитивов (детальные UI-компоненты — на следующей стадии в дизайн-системе):</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Компонент</th><th>Где</th><th>Описание (wireframe)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>TopBar</strong></td><td>все</td><td>Заголовок + опц. Back. Серая полоса</td></tr>
+      <tr><td><strong>TabBar</strong></td><td>P2–P6</td><td>4 таба: Обзор/Чек-лист/Маршрут/Билеты</td></tr>
+      <tr><td><strong>MainButton</strong></td><td>большинство</td><td>Прямоугольная кнопка действия снизу</td></tr>
+      <tr><td><strong>TripCard</strong></td><td>P1, P2</td><td>Обложка-плейсхолдер, название, даты, точка сбора</td></tr>
+      <tr><td><strong>ProgressBar</strong></td><td>P2, G2</td><td>Полоса прогресса + «X из Y»</td></tr>
+      <tr><td><strong>ChecklistGroup</strong></td><td>P3, G3</td><td>Заголовок категории + список пунктов</td></tr>
+      <tr><td><strong>ChecklistItem</strong></td><td>P3</td><td>Чекстатус (○ нет / ◐ в процессе / ● есть), название, «!» обязательный, › к карточке</td></tr>
+      <tr><td><strong>StatusToggle</strong></td><td>P3</td><td>Циклическое переключение статуса по тапу</td></tr>
+      <tr><td><strong>GearSheet</strong></td><td>P4</td><td>Боттом-шит: описание, требования, фото-плейсхолдер, «Где купить»</td></tr>
+      <tr><td><strong>MemberRow</strong></td><td>G2</td><td>Аватар-плейсхолдер, имя, мини-прогресс, кнопка «Напомнить»</td></tr>
+      <tr><td><strong>StageRow</strong></td><td>P5</td><td>День, название этапа, дистанция/набор/время</td></tr>
+      <tr><td><strong>CityField + AlertCard</strong></td><td>P6</td><td>Поле города + карточка состояния алерта</td></tr>
+      <tr><td><strong>Stepper</strong></td><td>G1</td><td>Шаги мастера создания (1-2-3)</td></tr>
+      <tr><td><strong>EmptyState</strong></td><td>разное</td><td>Заштрихованный блок + подпись</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="p1-5">5. Состояния экранов (states)</h2>
+  <p>Для каждого основного экрана предусмотреть:</p>
+  <ul>
+    <li><strong>Пустое</strong> (нет данных — напр. чек-лист не настроен).</li>
+    <li><strong>Загрузка</strong> (скелетон — серые плашки, без спиннер-анимации).</li>
+    <li><strong>Заполненное</strong> (основной кейс).</li>
+    <li><strong>Ошибка / нет доступа</strong> (не участник похода).</li>
+    <li><strong>Read-only гость</strong> (до присоединения видно ограниченно).</li>
+  </ul>
+  <p>В интерактивном варфрейме реализуются «заполненное» + ключевые пустые/гостевые состояния.</p>
+
+  <h2 id="p1-6">6. Контент и данные для варфрейма (демо-набор)</h2>
+  <ul>
+    <li>Поход: «Вулканы Камчатки», август 2026, точка сбора — Петропавловск-Камчатский.</li>
+    <li>Участники: 8–10 демо-имён с разным прогрессом.</li>
+    <li>Чек-лист: категории «Одежда», «Обувь», «Снаряжение», «Аптечка», «Документы» (~5–6 пунктов в каждой), часть — обязательные.</li>
+    <li>Маршрут: 3–4 демо-этапа с дистанцией/набором/временем.</li>
+    <li>Билеты: демо-город «Москва» → «Петропавловск-Камчатский», состояние «алерт активен».</li>
+  </ul>
+
+  <h2 id="p1-7">7. Доступность (baseline)</h2>
+  <ul>
+    <li>Контраст текста к фону ≥ WCAG AA (даже в сером варфрейме).</li>
+    <li>Тач-таргеты ≥ 44×44px.</li>
+    <li>Текстовые подписи к иконкам-статусам (не только символ).</li>
+    <li>Логичный порядок фокуса; работоспособность с системным масштабом шрифта.</li>
+  </ul>
+
+  <h2 id="p1-8">8. Что НЕ входит в эту стадию</h2>
+  <ul>
+    <li>❌ Финальный визуал, бренд, цвета, иллюстрации, иконки-в-стиле.</li>
+    <li>❌ Анимации и микровзаимодействия.</li>
+    <li>❌ Реальная карта/интеграции (в варфрейме — плейсхолдеры).</li>
+    <li>❌ Реальные платежи (показываем точки входа в монетизацию, без потоков оплаты).</li>
+  </ul>
+  <p>→ Всё это — следующая стадия (<strong>UI</strong>), материалы складываем в <a href="../Дизайн-система/">Дизайн-систему</a>.</p>
+
+  <h2 id="p1-9">9. Артефакты стадии</h2>
+  <ul>
+    <li>Интерактивный варфрейм: <a href="wireframe/index.html">wireframe/index.html</a> (запуск — см. wireframe/README.md).</li>
+    <li>CJM: <a href="#part2">гид</a>, <a href="#part3">участник</a>.</li>
+    <li>Заготовка дизайн-системы: <a href="../Дизайн-система/">../Дизайн-система/README.md</a>.</li>
+  </ul>
+
+  <hr class="major">
+
+  <!-- ================= ЧАСТЬ 2 ================= -->
+  <h1 class="part" id="part2">Часть 2 · CJM — Гид (организатор похода)</h1>
+  <p><strong>Роль: @requirements-analyst</strong> · продукт: «Тропа» (Telegram Mini App) · стадия: дизайн-требования</p>
+  <blockquote>Customer Journey Map для роли <strong>Гид</strong>. Гид — платящий и решающий пользователь, главный канал дистрибуции. См. JTBD-1 и JTBD-5 в <a href="../04_Монетизация_и_JTBD.md">Монетизация и JTBD</a>.</blockquote>
+  <p><strong>Персона:</strong> Евгений, коммерческий гид (прообраз — <a href="https://www.instagram.com/smolin_guide">@smolin_guide</a>, Serratravel). Ведёт 5–15 походов в год, группы 8–14 человек из разных городов. Сейчас: Google-таблица + Telegram-чат + личные сообщения по билетам.</p>
+  <p><strong>Цель гида:</strong> довести группу до выезда полностью готовой, выглядеть профессионально, не утонуть в рутине.</p>
+
+  <h2>Этапы пути</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Этап</th><th>1. Узнаёт о продукте</th><th>2. Создаёт поход</th><th>3. Зовёт группу</th><th>4. Ведёт подготовку</th><th>5. Контроль готовности</th><th>6. Выезд / после</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Действия</strong></td><td>Видит у коллеги / по рекомендации; открывает мини-апп в Telegram</td><td>Создаёт поход: название, даты, точка сбора; выбирает шаблон чек-листа</td><td>Копирует ссылку → кидает в TG-чат группы</td><td>Отвечает на вопросы, правит чек-лист, добавляет рекомендации</td><td>Смотрит сводку готовности, пингует отстающих</td><td>Группа собрана; гид переиспользует шаблон для след. похода</td></tr>
+      <tr><td><strong>Точки контакта</strong></td><td>Telegram, сарафан</td><td>Экран «Создание похода» (мастер)</td><td>Deep-link <code>startapp</code>, нативный share</td><td>Экран чек-листа (вид гида), карточки снаряжения</td><td>Экран «Сводка готовности»</td><td>Кабинет гида / шаблоны</td></tr>
+      <tr><td><strong>Мысли</strong></td><td>«Очередной инструмент? Лень разбираться»</td><td>«Быстро ли это? Не сложнее таблицы?»</td><td>«Зайдут ли участники без регистрации?»</td><td>«Вижу ли я, кто что собрал?»</td><td>«Кто рискует приехать без снаряжения?»</td><td>«Сэкономило ли мне время?»</td></tr>
+      <tr><td><strong>Эмоции</strong></td><td>😐 скепсис</td><td>🙂 интерес / ⚠️ тревога сложности</td><td>😟 страх отвала группы</td><td>🙂 контроль</td><td>😀 уверенность</td><td>😍 лояльность / 😕 разочарование</td></tr>
+      <tr><td><strong>Боли (pains)</strong></td><td>«Не хочу учить новое»</td><td>Долгая настройка убьёт мотивацию</td><td>Участники не дойдут до приложения</td><td>Разрозненные вопросы в чате</td><td>Нет единой картины готовности</td><td>Снова всё руками для нового похода</td></tr>
+      <tr><td><strong>Возможности (продукт)</strong></td><td>Соц.док-во: «гиды уже используют»</td><td>Мастер ≤10 мин, готовые шаблоны</td><td>Вход участника в 1 тап (initData)</td><td>Чек-лист + рекомендации в одном месте</td><td>Дашборд %-готовности + пинг</td><td>Сохранение шаблона, клонирование похода</td></tr>
+      <tr><td><strong>Экран варфрейма</strong></td><td>— (вход в бот)</td><td><code>G1 Создание похода</code></td><td><code>G1 → share</code></td><td><code>G3 Чек-лист (гид)</code></td><td><code>G2 Сводка готовности</code></td><td><code>Кабинет/шаблоны (v1.2)</code></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Моменты истины (Moments of Truth)</h2>
+  <ol>
+    <li><strong>Первая настройка похода</strong> — если дольше/сложнее таблицы, гид не вернётся. → Мастер с готовым шаблоном, минимум полей.</li>
+    <li><strong>Заход первого участника по ссылке</strong> — если участник «застрял» на входе, гид винит продукт. → Вход в 1 тап, без формы.</li>
+    <li><strong>Первая сводка готовности</strong> — момент «вау, я вижу всю группу разом». → Простой и наглядный дашборд.</li>
+  </ol>
+
+  <h2>Барьеры и решения</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Барьер</th><th>Решение в дизайне</th></tr></thead>
+    <tbody>
+      <tr><td>«Сложнее таблицы»</td><td>Минимализм, шаблоны, дефолты, ≤10 мин на поход</td></tr>
+      <tr><td>«Группа не зайдёт»</td><td>Нативный share в тот же TG-чат, вход без регистрации</td></tr>
+      <tr><td>«Не вижу пользы сразу»</td><td>Сводка готовности видна гиду с первых заполнений</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Метрики этапа</h2>
+  <p>(см. KPI в <a href="../05_BRD.md">BRD</a>)</p>
+  <ul>
+    <li>Время создания похода ≤ 10 мин.</li>
+    <li>Доля участников, зашедших по ссылке (target ≥ 80%).</li>
+    <li>Конверсия гида в Pro (per-trip) ≥ 30%.</li>
+    <li>Возврат гида на следующий поход ≥ 50%.</li>
+  </ul>
+
+  <hr class="major">
+
+  <!-- ================= ЧАСТЬ 3 ================= -->
+  <h1 class="part" id="part3">Часть 3 · CJM — Участник похода</h1>
+  <p><strong>Роль: @requirements-analyst</strong> · продукт: «Тропа» (Telegram Mini App) · стадия: дизайн-требования</p>
+  <blockquote>Customer Journey Map для роли <strong>Участник</strong>. См. JTBD-2/3/4 в <a href="../04_Монетизация_и_JTBD.md">Монетизация и JTBD</a>.</blockquote>
+  <p><strong>Персона:</strong> Аня, 29 лет, идёт в серьёзный поход впервые/во второй раз. Живёт в другом городе, не профи в снаряжении, боится забыть критичную вещь и упустить дешёвые билеты. Telegram — основной мессенджер.</p>
+  <p><strong>Цель участника:</strong> собраться правильно, не подвести группу, доехать до старта без переплаты и стресса.</p>
+
+  <h2>Этапы пути</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Этап</th><th>1. Получает ссылку</th><th>2. Входит</th><th>3. Разбирается, что собрать</th><th>4. Собирает снаряжение</th><th>5. Ловит билеты</th><th>6. Готовится к маршруту</th><th>7. В походе / после</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Действия</strong></td><td>Видит ссылку в TG-чате группы</td><td>Открывает мини-апп, видит свою личность из Telegram</td><td>Изучает чек-лист, читает рекомендации</td><td>Отмечает статусы: есть / нужно / в процессе</td><td>Указывает город, получает алерт, покупает</td><td>Смотрит этапы, тайминг, точки интереса</td><td>Пользуется оффлайн; делится впечатлениями</td></tr>
+      <tr><td><strong>Точки контакта</strong></td><td>Telegram-чат, deep-link</td><td>Экран входа/Join</td><td>Чек-лист + карточки снаряжения</td><td>Чек-лист (вид участника)</td><td>Экран «Билеты» + пуш бота</td><td>Экран «Маршрут»</td><td>Оффлайн-режим (v1.2)</td></tr>
+      <tr><td><strong>Мысли</strong></td><td>«Что это? Надо ставить приложение?»</td><td>«О, меня уже узнали, имя на месте»</td><td>«Что вообще нужно? Что из этого критично?»</td><td>«Что у меня уже есть, что докупить?»</td><td>«Не пропустить бы дешёвые билеты!»</td><td>«Тяжело ли будет? Что взять на день?»</td><td>«Где список без интернета?»</td></tr>
+      <tr><td><strong>Эмоции</strong></td><td>🤔 настороженность</td><td>😀 приятно (без регистрации)</td><td>😟 растерянность новичка</td><td>🙂 прогресс, контроль</td><td>😰 тревога упустить → 😌 облегчение</td><td>🙂 предвкушение</td><td>😍 благодарность</td></tr>
+      <tr><td><strong>Боли (pains)</strong></td><td>«Лень регистрироваться»</td><td>Формы, пароли, ввод телефона</td><td>Непонятно, что покупать и зачем</td><td>Легко забыть пункт; статус теряется</td><td>«Билеты ушли за час» (цитата вводных)</td><td>Маршрут только текстом у гида</td><td>Нет связи на маршруте</td></tr>
+      <tr><td><strong>Возможности (продукт)</strong></td><td>Открытие в 1 тап из чата</td><td>Авто-вход по initData, имя/аватар сразу</td><td>Рекомендация по каждому пункту</td><td>Простые статусы в 1 тап, прогресс группы</td><td>Алерт в Telegram + готовая ссылка</td><td>Этапы, профиль, заметки на точках</td><td>Оффлайн-кэш чек-листа и карты</td></tr>
+      <tr><td><strong>Экран варфрейма</strong></td><td>— (ссылка в чате)</td><td><code>P1 Вход / Join</code></td><td><code>P3 Чек-лист</code> + <code>P4 Карточка снаряжения</code></td><td><code>P3 Чек-лист (статусы)</code></td><td><code>P6 Билеты</code></td><td><code>P5 Маршрут</code></td><td><code>Оффлайн (v1.2)</code></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Моменты истины (Moments of Truth)</h2>
+  <ol>
+    <li><strong>Открытие по ссылке</strong> — если непонятно «что это и что делать» за 5 секунд (принцип Думона), участник вернётся в чат. → Чистый экран входа с явным следующим шагом.</li>
+    <li><strong>Первая отметка в чек-листе</strong> — ощущение «я двигаюсь». → Тап = смена статуса, мгновенно, без перезагрузки.</li>
+    <li><strong>Первый билет-алерт</strong> — снимает главную тревогу. → Чёткий пуш + кнопка покупки.</li>
+  </ol>
+
+  <h2>Барьеры и решения</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Барьер</th><th>Решение в дизайне</th></tr></thead>
+    <tbody>
+      <tr><td>«Надо регистрироваться»</td><td>Вход по initData, форма не показывается</td></tr>
+      <tr><td>«Не понимаю, что собрать»</td><td>Рекомендации в карточке к каждому пункту, обязательные выделены</td></tr>
+      <tr><td>«Боюсь упустить билеты»</td><td>Алерт-механика, понятная настройка города в 1 экран</td></tr>
+      <tr><td>«На маршруте нет связи»</td><td>Оффлайн-режим (v1.2)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Метрики этапа</h2>
+  <ul>
+    <li>Вход ≤ 30 сек, без ручной формы.</li>
+    <li>Доля участников, активно ведущих чек-лист до выезда ≥ 70%.</li>
+    <li>CR алерт → покупка билета (для монетизации D).</li>
+  </ul>
+</main>
+</div>
+
+<footer>
+  Сводный дизайн-документ — «Тропа» (Telegram Mini App). Сгенерирован из 01_Дизайн-требования.md, 02_CJM_Гид.md, 03_CJM_Участник.md.
+  Самодостаточный HTML — открывается в любом браузере без интернета.
+</footer>
+</body>
+</html>
