@@ -1,0 +1,11 @@
+# Нормализация переводов строк (кроссплатформенно: Windows + остальные)
+* text=auto eol=lf
+
+# Бинарные файлы — git не пытается их мерджить (иначе порча)
+*.xlsx binary
+*.xls  binary
+*.jpg  binary
+*.jpeg binary
+*.png  binary
+*.gif  binary
+*.pdf  binary
