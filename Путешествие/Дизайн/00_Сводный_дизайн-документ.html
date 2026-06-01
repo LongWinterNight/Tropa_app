@@ -8,7 +8,7 @@
   :root{
     --bg:#ffffff; --fg:#1f2328; --muted:#656d76; --line:#d0d7de;
     --soft:#f6f8fa; --accent:#1f6feb; --accent-soft:#ddf4ff;
-    --th:#f0f3f6; --code-bg:#f6f8fa; --max:880px;
+    --th:#f0f3f6; --code-bg:#f6f8fa; --max:900px;
   }
   @media (prefers-color-scheme: dark){
     :root{
@@ -24,11 +24,11 @@
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     line-height:1.6; font-size:16px;
   }
-  .layout{display:flex; gap:32px; max-width:1240px; margin:0 auto; padding:24px;}
+  .layout{display:flex; gap:32px; max-width:1280px; margin:0 auto; padding:24px;}
   /* TOC sidebar */
   nav.toc{
     position:sticky; top:24px; align-self:flex-start;
-    width:300px; flex:0 0 300px; max-height:calc(100vh - 48px);
+    width:310px; flex:0 0 310px; max-height:calc(100vh - 48px);
     overflow:auto; font-size:14px; padding:16px;
     border:1px solid var(--line); border-radius:10px; background:var(--soft);
   }
@@ -49,6 +49,7 @@
   h1.part{margin-top:56px; font-size:26px; color:var(--accent);}
   h2{font-size:21px; margin:34px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--line);}
   h3{font-size:17px; margin:22px 0 8px;}
+  h4{font-size:15px; margin:18px 0 6px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em;}
   p{margin:10px 0;}
   a{color:var(--accent);}
   ul,ol{padding-left:24px;} li{margin:4px 0;}
@@ -73,9 +74,12 @@
   hr.major{border-top:3px double var(--line); margin:44px 0;}
   .pill{display:inline-block; font-size:12px; padding:2px 9px; border-radius:999px;
     background:var(--accent-soft); color:var(--accent); border:1px solid var(--line); margin:2px 4px 2px 0;}
-  footer{max-width:1240px; margin:40px auto 0; padding:20px 24px; color:var(--muted);
+  .screen-spec{border:1px solid var(--line); border-radius:8px; padding:4px 18px 10px; margin:18px 0; background:var(--soft);}
+  .screen-spec h3{color:var(--accent);}
+  .center{text-align:center;}
+  footer{max-width:1280px; margin:40px auto 0; padding:20px 24px; color:var(--muted);
     font-size:13px; border-top:1px solid var(--line);}
-  @media (max-width:900px){
+  @media (max-width:920px){
     .layout{flex-direction:column; padding:16px;}
     nav.toc{position:static; width:auto; flex:none; max-height:none;}
     main{max-width:none;}
@@ -88,18 +92,39 @@
 <nav class="toc" aria-label="Оглавление">
   <h2>Оглавление</h2>
   <ul>
+    <li><a href="#part0"><b>Часть 0 · Контекст и цели</b></a></li>
+    <li><a class="lvl2" href="#p0-1">0.1 Продукт в абзаце</a></li>
+    <li><a class="lvl2" href="#p0-2">0.2 Цели и не-цели</a></li>
+    <li><a class="lvl2" href="#p0-3">0.3 Ограничения TMA</a></li>
+    <li><a class="lvl2" href="#p0-4">0.4 Персоны</a></li>
     <li><a href="#part1"><b>Часть 1 · Дизайн-требования</b></a></li>
     <li><a class="lvl2" href="#p1-1">1. Принципы дизайна</a></li>
     <li><a class="lvl2" href="#p1-2">2. Карта экранов</a></li>
     <li><a class="lvl2" href="#p1-3">3. Навигационная модель</a></li>
     <li><a class="lvl2" href="#p1-4">4. Компоненты варфрейма</a></li>
     <li><a class="lvl2" href="#p1-5">5. Состояния экранов</a></li>
-    <li><a class="lvl2" href="#p1-6">6. Контент и данные</a></li>
+    <li><a class="lvl2" href="#p1-6">6. Контент и демо-данные</a></li>
     <li><a class="lvl2" href="#p1-7">7. Доступность</a></li>
     <li><a class="lvl2" href="#p1-8">8. Что НЕ входит</a></li>
     <li><a class="lvl2" href="#p1-9">9. Артефакты стадии</a></li>
-    <li><a href="#part2"><b>Часть 2 · CJM — Гид</b></a></li>
-    <li><a href="#part3"><b>Часть 3 · CJM — Участник</b></a></li>
+    <li><a href="#part2"><b>Часть 2 · Спецификации экранов</b></a></li>
+    <li><a class="lvl2" href="#s0">S0 Каркас</a></li>
+    <li><a class="lvl2" href="#sp1">P1 Вход / Join</a></li>
+    <li><a class="lvl2" href="#sp2">P2 Обзор похода</a></li>
+    <li><a class="lvl2" href="#sp3">P3 Чек-лист</a></li>
+    <li><a class="lvl2" href="#sp4">P4 Карточка снаряжения</a></li>
+    <li><a class="lvl2" href="#sp5">P5 Маршрут</a></li>
+    <li><a class="lvl2" href="#sp6">P6 Билеты</a></li>
+    <li><a class="lvl2" href="#sg1">G1 Создание похода</a></li>
+    <li><a class="lvl2" href="#sg2">G2 Сводка готовности</a></li>
+    <li><a class="lvl2" href="#sg3">G3 Чек-лист (гид)</a></li>
+    <li><a href="#part3"><b>Часть 3 · Монетизация в UI</b></a></li>
+    <li><a href="#part4"><b>Часть 4 · Трассировка требований</b></a></li>
+    <li><a href="#part5"><b>Часть 5 · CJM — Гид</b></a></li>
+    <li><a href="#part6"><b>Часть 6 · CJM — Участник</b></a></li>
+    <li><a href="#part7"><b>Часть 7 · Хендофф на UI</b></a></li>
+    <li><a href="#part8"><b>Часть 8 · Открытые вопросы</b></a></li>
+    <li><a href="#history"><b>История версий</b></a></li>
   </ul>
 </nav>
 
@@ -107,65 +132,120 @@
   <h1>Сводный дизайн-документ — «Тропа» (Telegram Mini App)</h1>
 
   <div class="doc-meta">
-    <strong>Консолидированный документ.</strong> Объединяет три источника стадии
-    <strong>дизайн-требований / интерактивного варфрейма</strong>:
+    <strong>Консолидированный, расширенный дизайн-документ</strong> стадии
+    <strong>дизайн-требований / интерактивного варфрейма</strong> (low-fi). Единый источник правды по дизайну: от целей и принципов до поэкранных спецификаций, состояний, компонентов, трассировки к требованиям и хендоффа на UI.
     <ol>
       <li><a href="#part1">01 · Дизайн-требования</a> — <code>@frontend-architect</code>, <code>/sc:design</code></li>
-      <li><a href="#part2">CJM · Гид</a> — <code>@requirements-analyst</code></li>
-      <li><a href="#part3">CJM · Участник</a> — <code>@requirements-analyst</code></li>
+      <li><a href="#part5">CJM · Гид</a> — <code>@requirements-analyst</code></li>
+      <li><a href="#part6">CJM · Участник</a> — <code>@requirements-analyst</code></li>
     </ol>
     <span class="pill">Продукт: «Тропа» (Telegram Mini App)</span>
-    <span class="pill">Версия дизайна: 0.1</span>
-    <span class="pill">Стадия: варфрейм (low-fi)</span><br>
+    <span class="pill">Версия дизайна: 0.2</span>
+    <span class="pill">Стадия: варфрейм (low-fi)</span>
+    <span class="pill">Дата: 2026-06-01</span><br>
     Исходники: <code>01_Дизайн-требования.md</code> · <code>02_CJM_Гид.md</code> · <code>03_CJM_Участник.md</code>.<br>
-    Связанное: <a href="../05_BRD.md">BRD</a> · <a href="../04_Монетизация_и_JTBD.md">Монетизация и JTBD</a> · <a href="../Дизайн-система/">Дизайн-система</a>.
+    Связанное: <a href="../05_BRD.md">BRD</a> · <a href="../06_ТЗ_Telegram_MiniApp.md">ТЗ Telegram MiniApp</a> · <a href="../04_Монетизация_и_JTBD.md">Монетизация и JTBD</a> · <a href="../Дизайн-система/">Дизайн-система</a> · <a href="wireframe/index.html">Интерактивный варфрейм</a>.<br>
+    <strong>Синхронизация:</strong> мастер — <code>00_Сводный_дизайн-документ.md</code>; этот HTML — зеркало. Правила владения и совместной работы — <a href="WORKFLOW.md">WORKFLOW.md</a>.
   </div>
 
   <hr class="major">
 
+  <!-- ================= ЧАСТЬ 0 ================= -->
+  <h1 class="part" id="part0">Часть 0 · Контекст и цели дизайна</h1>
+
+  <h2 id="p0-1">0.1 Продукт в одном абзаце</h2>
+  <p><strong>«Тропа»</strong> — Telegram Mini App для <strong>совместной подготовки группы к организованному походу</strong>. Гид создаёт «пространство похода» и кидает ссылку в Telegram-чат группы; участники в один тап получают общий чек-лист снаряжения с рекомендациями, ловят дешёвые билеты из своих городов и изучают маршрут. Дифференциатор — <strong>не навигация</strong> (там бьются AllTrails/Komoot), а <strong>совместная готовность группы</strong>. Подробно — <a href="../05_BRD.md">BRD §1</a>.</p>
+  <p>Дизайн на этой стадии описывает <strong>интерактивный варфрейм</strong> (low-fi): структуру экранов, навигацию и логику — до перехода к финальному UI и бренду.</p>
+
+  <h2 id="p0-2">0.2 Дизайн-цели и не-цели</h2>
+  <h4>Цели дизайна (что должен доказать варфрейм)</h4>
+  <ul>
+    <li>Участник за <strong>≤ 30 сек</strong> входит и понимает «что собрать и что делать» (принцип Думона).</li>
+    <li>Гид за <strong>≤ 10 мин</strong> создаёт поход и получает рабочую ссылку.</li>
+    <li>Отметка статуса в чек-листе — <strong>в один тап</strong>, мгновенно, без перезагрузки.</li>
+    <li>Гид видит <strong>готовность группы одним взглядом</strong> (дашборд).</li>
+    <li>Точки входа в монетизацию (A–E) <strong>видны в интерфейсе</strong>, но без потоков оплаты.</li>
+  </ul>
+  <h4>Не-цели стадии (сознательно откладываем)</h4>
+  <ul>
+    <li>Финальный визуал, бренд, цвета, иллюстрации, иконки-в-стиле.</li>
+    <li>Анимации и микровзаимодействия.</li>
+    <li>Реальные карты, платежи, интеграции (в варфрейме — плейсхолдеры).</li>
+    <li>Конкурент AllTrails по UGC, свой картдвижок, продажа билетов (<a href="../05_BRD.md">BRD §2</a>).</li>
+  </ul>
+
+  <h2 id="p0-3">0.3 Ограничения платформы (Telegram Mini App)</h2>
+  <p>Дизайн обязан жить внутри ограничений TMA — они формируют половину решений (<a href="../06_ТЗ_Telegram_MiniApp.md">ТЗ §3, §6</a>):</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Ограничение / возможность</th><th>Влияние на дизайн</th></tr></thead>
+    <tbody>
+      <tr><td>Открытие по deep-link <code>startapp=&lt;tripId&gt;</code></td><td>Точка входа — <strong>P1 Вход/Join</strong>, без онбординг-каруселей и установки из стора</td></tr>
+      <tr><td>Личность из <code>initData</code> (имя, username, фото, id)</td><td><strong>Нет форм регистрации/паролей</strong>. На P1 участник «уже узнан»</td></tr>
+      <tr><td>Нативные <code>MainButton</code> / <code>BackButton</code>, темизация</td><td>Главное действие — всегда внизу; назад — системная кнопка, своих «стрелок» в контенте не рисуем</td></tr>
+      <tr><td>WebView в клиенте Telegram (iOS/Android/Desktop)</td><td>Mobile-first, базовая ширина <strong>390px</strong>, безопасные отступы, тач-таргеты ≥ 44px</td></tr>
+      <tr><td>Bottom-sheet как нативный паттерн</td><td>Карточка снаряжения (P4) — боттом-шит поверх чек-листа</td></tr>
+      <tr><td>Цифровые товары — только <strong>Telegram Stars</strong></td><td>Точки монетизации B/C — Stars-апселлы (см. <a href="#part3">Часть 3</a>)</td></tr>
+      <tr><td>Нативный share / <code>switchInlineQuery</code></td><td>На G1 после создания — отдача ссылки в тот же TG-чат</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="p0-4">0.4 Персоны</h2>
+  <p>Короткие профили; полные пути — в <a href="#part5">CJM Гид</a> и <a href="#part6">CJM Участник</a>.</p>
+  <ul>
+    <li><strong>Евгений — гид</strong> (прообраз <a href="https://www.instagram.com/smolin_guide">@smolin_guide</a>, Serratravel). 5–15 походов/год, группы 8–14 чел. из разных городов. Сейчас: Google-таблица + TG-чат. <strong>Платящий и решающий</strong>. Боль: не видит готовность группы, всё вручную.</li>
+    <li><strong>Аня — участница</strong>, 29 лет, во второй раз в серьёзном походе. Не профи в снаряжении, боится забыть критичную вещь и упустить билеты. Боль: «что покупать и зачем», «билеты ушли за час».</li>
+  </ul>
+
+  <hr class="major">
+
   <!-- ================= ЧАСТЬ 1 ================= -->
-  <h1 class="part" id="part1">Часть 1 · Дизайн-требования (стадия варфреймов)</h1>
-  <p><strong>Роль: @frontend-architect</strong> · команда: <code>/sc:design</code> · продукт: «Тропа» (Telegram Mini App) · версия: 0.1</p>
-  <blockquote>Требования к дизайну на стадии <strong>интерактивного варфрейма</strong> (низкая детализация). Цель стадии — зафиксировать структуру экранов, навигацию и логику до перехода к UI. Реализует CJM (<a href="#part2">гид</a> / <a href="#part3">участник</a>) и MVP-скоуп из <a href="../05_BRD.md">BRD</a>.</blockquote>
+  <h1 class="part" id="part1">Часть 1 · Дизайн-требования</h1>
+  <p><strong>Роль: @frontend-architect</strong> · команда: <code>/sc:design</code> · продукт: «Тропа» (Telegram Mini App) · версия: 0.2</p>
+  <blockquote>Требования к дизайну на стадии <strong>интерактивного варфрейма</strong> (низкая детализация). Цель — зафиксировать структуру экранов, навигацию и логику до перехода к UI. Реализует CJM (<a href="#part5">гид</a> / <a href="#part6">участник</a>) и MVP-скоуп из <a href="../05_BRD.md">BRD</a>.</blockquote>
 
   <h2 id="p1-1">1. Принципы дизайна (этой стадии)</h2>
-  <ol>
-    <li><strong>Простота прежде всего.</strong> Низкая когнитивная нагрузка, одно ключевое действие на экран. Нет «тяжёлых» функций и перегруженных экранов.</li>
-    <li><strong>Понятно за 5 секунд</strong> (принцип Думона). При входе участнику ясно «что собрать и что делать».</li>
-    <li><strong>Без анимаций.</strong> Переходы мгновенные. Никакого декора — только структура и иерархия. Это варфрейм, не UI.</li>
-    <li><strong>Нативность Telegram.</strong> Используем паттерны TMA: <code>MainButton</code>, <code>BackButton</code>, темизация, боттом-шиты. Не изобретаем своё.</li>
-    <li><strong>Mobile-first.</strong> Базовая ширина 390px (типовой клиент Telegram). Тач-таргеты ≥ 44px.</li>
-    <li><strong>Вход без трения.</strong> Личность из <code>initData</code> — никаких форм регистрации/паролей.</li>
-    <li><strong>Серый wireframe-язык.</strong> Только оттенки серого, плейсхолдеры медиа — заштрихованные блоки. Цвет и бренд появятся на UI-стадии в <a href="../Дизайн-система/">Дизайн-системе</a>.</li>
-  </ol>
+  <div class="table-wrap"><table>
+    <thead><tr><th>#</th><th>Принцип</th><th>Что значит на практике</th><th>Как проверяем</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><strong>Простота прежде всего</strong></td><td>Низкая когнитивная нагрузка, одно ключевое действие на экран (через <code>MainButton</code>)</td><td>На каждом экране ровно одно главное действие</td></tr>
+      <tr><td>2</td><td><strong>Понятно за 5 секунд</strong> (Думон)</td><td>При входе участнику ясно «что собрать и что делать»</td><td>Новый пользователь формулирует цель за 5 сек</td></tr>
+      <tr><td>3</td><td><strong>Без анимаций</strong></td><td>Переходы мгновенные. Только структура и иерархия. Это варфрейм, не UI</td><td>В коде нет transition/animation</td></tr>
+      <tr><td>4</td><td><strong>Нативность Telegram</strong></td><td>Паттерны TMA: <code>MainButton</code>, <code>BackButton</code>, темизация, боттом-шиты</td><td>Навигация совпадает с ожиданиями TG-юзера</td></tr>
+      <tr><td>5</td><td><strong>Mobile-first</strong></td><td>Базовая ширина 390px. Тач-таргеты ≥ 44px</td><td>Проверка на 390px и узких экранах</td></tr>
+      <tr><td>6</td><td><strong>Вход без трения</strong></td><td>Личность из <code>initData</code> — никаких форм/паролей</td><td>На P1 нет ни одной формы ввода</td></tr>
+      <tr><td>7</td><td><strong>Серый wireframe-язык</strong></td><td>Только оттенки серого, медиа — заштрихованные блоки</td><td>В палитре нет брендовых цветов</td></tr>
+    </tbody>
+  </table></div>
+  <blockquote>Принципы 1, 2, 6 напрямую обслуживают KPI активации из <a href="../05_BRD.md">BRD §8</a> (вход ≤ 30 сек, создание ≤ 10 мин).</blockquote>
 
   <h2 id="p1-2">2. Карта экранов (Screen inventory)</h2>
   <h3>Общие</h3>
   <div class="table-wrap"><table>
-    <thead><tr><th>ID</th><th>Экран</th><th>Назначение</th></tr></thead>
-    <tbody><tr><td>S0</td><td>Каркас (phone frame + topbar + tabbar)</td><td>Контейнер мини-аппа</td></tr></tbody>
+    <thead><tr><th>ID</th><th>Экран</th><th>Назначение</th><th>В варфрейме</th></tr></thead>
+    <tbody><tr><td>S0</td><td>Каркас (phone frame + topbar + tabbar)</td><td>Контейнер мини-аппа, переключатель роли</td><td>✅</td></tr></tbody>
   </table></div>
   <h3>Участник (Participant)</h3>
   <div class="table-wrap"><table>
-    <thead><tr><th>ID</th><th>Экран</th><th>Ключевое действие</th></tr></thead>
+    <thead><tr><th>ID</th><th>Экран</th><th>Ключевое действие</th><th>Фаза</th><th>В варфрейме</th></tr></thead>
     <tbody>
-      <tr><td>P1</td><td>Вход / Join</td><td>«Присоединиться к походу»</td></tr>
-      <tr><td>P2</td><td>Обзор похода</td><td>Понять, что за поход + перейти к чек-листу</td></tr>
-      <tr><td>P3</td><td>Чек-лист</td><td>Отметить статус снаряжения</td></tr>
-      <tr><td>P4</td><td>Карточка снаряжения (sheet)</td><td>Понять, что покупать</td></tr>
-      <tr><td>P5</td><td>Маршрут (v1.1)</td><td>Изучить этапы и точки</td></tr>
-      <tr><td>P6</td><td>Билеты (v1.1)</td><td>Настроить алерт / купить</td></tr>
+      <tr><td>P1</td><td>Вход / Join</td><td>«Присоединиться к походу»</td><td>MVP</td><td>✅</td></tr>
+      <tr><td>P2</td><td>Обзор похода</td><td>Понять, что за поход + перейти к чек-листу</td><td>MVP</td><td>✅</td></tr>
+      <tr><td>P3</td><td>Чек-лист</td><td>Отметить статус снаряжения</td><td>MVP</td><td>✅</td></tr>
+      <tr><td>P4</td><td>Карточка снаряжения (sheet)</td><td>Понять, что покупать</td><td>MVP</td><td>✅</td></tr>
+      <tr><td>P5</td><td>Маршрут</td><td>Изучить этапы и точки</td><td>v1.1</td><td>✅ (структура)</td></tr>
+      <tr><td>P6</td><td>Билеты</td><td>Настроить алерт / купить</td><td>v1.1</td><td>✅</td></tr>
     </tbody>
   </table></div>
   <h3>Гид (Guide)</h3>
   <div class="table-wrap"><table>
-    <thead><tr><th>ID</th><th>Экран</th><th>Ключевое действие</th></tr></thead>
+    <thead><tr><th>ID</th><th>Экран</th><th>Ключевое действие</th><th>Фаза</th><th>В варфрейме</th></tr></thead>
     <tbody>
-      <tr><td>G1</td><td>Создание похода (мастер)</td><td>Создать поход и получить ссылку</td></tr>
-      <tr><td>G2</td><td>Сводка готовности</td><td>Увидеть готовность группы / пингануть</td></tr>
-      <tr><td>G3</td><td>Чек-лист (вид гида)</td><td>Управлять пунктами шаблона</td></tr>
+      <tr><td>G1</td><td>Создание похода (мастер)</td><td>Создать поход и получить ссылку</td><td>MVP</td><td>✅</td></tr>
+      <tr><td>G2</td><td>Сводка готовности</td><td>Увидеть готовность группы / пингануть</td><td>MVP</td><td>✅</td></tr>
+      <tr><td>G3</td><td>Чек-лист (вид гида)</td><td>Управлять пунктами шаблона</td><td>MVP</td><td>✅</td></tr>
     </tbody>
   </table></div>
+  <blockquote>Детальные спецификации каждого экрана — в <a href="#part2">Части 2</a>.</blockquote>
 
   <h2 id="p1-3">3. Навигационная модель</h2>
   <pre><code>БОТ ──startapp=&lt;tripId&gt;──▶ P1 Вход
@@ -178,60 +258,99 @@
 ГИД: бот ▶ G1 Создание ──готово──▶ share-ссылка
          гид открывает поход ▶ G2 Сводка готовности ⇄ G3 Чек-лист (вид гида)</code></pre>
   <ul>
-    <li>Навигация по основным разделам похода — <strong>табы</strong> (Обзор / Чек-лист / Маршрут / Билеты).</li>
-    <li>Внутри — нативная <code>BackButton</code> Telegram.</li>
-    <li>Главное действие экрана — <code>MainButton</code> (зафиксирована снизу).</li>
-    <li>Карточка снаряжения — <strong>боттом-шит</strong> поверх чек-листа (без ухода с экрана).</li>
+    <li>Навигация по разделам похода — <strong>табы</strong> (Обзор / Чек-лист / Маршрут / Билеты). Табы видны <strong>только участнику после join</strong> и только на P2/P3/P5/P6.</li>
+    <li>Внутри — нативная <code>BackButton</code> Telegram. Своих кнопок «назад» в контенте не рисуем.</li>
+    <li>Главное действие экрана — <code>MainButton</code> (снизу). На экранах без главного действия (P3, P5) кнопка скрыта.</li>
+    <li>Карточка снаряжения (P4) — <strong>боттом-шит</strong> поверх чек-листа.</li>
+    <li><strong>Роль</strong> в варфрейме переключается тумблером (демо); в проде — по <code>trip_members.role</code> из <code>initData</code>.</li>
   </ul>
-
-  <h2 id="p1-4">4. Компоненты варфрейма (low-fi kit)</h2>
-  <p>Минимальный набор примитивов (детальные UI-компоненты — на следующей стадии в дизайн-системе):</p>
+  <h4>Матрица «экран → tabbar / MainButton»</h4>
   <div class="table-wrap"><table>
-    <thead><tr><th>Компонент</th><th>Где</th><th>Описание (wireframe)</th></tr></thead>
+    <thead><tr><th>Экран</th><th>Tabbar</th><th>MainButton (метка)</th></tr></thead>
     <tbody>
-      <tr><td><strong>TopBar</strong></td><td>все</td><td>Заголовок + опц. Back. Серая полоса</td></tr>
-      <tr><td><strong>TabBar</strong></td><td>P2–P6</td><td>4 таба: Обзор/Чек-лист/Маршрут/Билеты</td></tr>
-      <tr><td><strong>MainButton</strong></td><td>большинство</td><td>Прямоугольная кнопка действия снизу</td></tr>
-      <tr><td><strong>TripCard</strong></td><td>P1, P2</td><td>Обложка-плейсхолдер, название, даты, точка сбора</td></tr>
-      <tr><td><strong>ProgressBar</strong></td><td>P2, G2</td><td>Полоса прогресса + «X из Y»</td></tr>
-      <tr><td><strong>ChecklistGroup</strong></td><td>P3, G3</td><td>Заголовок категории + список пунктов</td></tr>
-      <tr><td><strong>ChecklistItem</strong></td><td>P3</td><td>Чекстатус (○ нет / ◐ в процессе / ● есть), название, «!» обязательный, › к карточке</td></tr>
-      <tr><td><strong>StatusToggle</strong></td><td>P3</td><td>Циклическое переключение статуса по тапу</td></tr>
-      <tr><td><strong>GearSheet</strong></td><td>P4</td><td>Боттом-шит: описание, требования, фото-плейсхолдер, «Где купить»</td></tr>
-      <tr><td><strong>MemberRow</strong></td><td>G2</td><td>Аватар-плейсхолдер, имя, мини-прогресс, кнопка «Напомнить»</td></tr>
-      <tr><td><strong>StageRow</strong></td><td>P5</td><td>День, название этапа, дистанция/набор/время</td></tr>
-      <tr><td><strong>CityField + AlertCard</strong></td><td>P6</td><td>Поле города + карточка состояния алерта</td></tr>
-      <tr><td><strong>Stepper</strong></td><td>G1</td><td>Шаги мастера создания (1-2-3)</td></tr>
-      <tr><td><strong>EmptyState</strong></td><td>разное</td><td>Заштрихованный блок + подпись</td></tr>
+      <tr><td>P1</td><td>скрыт</td><td>«Присоединиться»</td></tr>
+      <tr><td>P2</td><td>виден</td><td>«Перейти к чек-листу»</td></tr>
+      <tr><td>P3</td><td>виден</td><td>скрыт</td></tr>
+      <tr><td>P5</td><td>виден</td><td>скрыт</td></tr>
+      <tr><td>P6</td><td>виден</td><td>«Включить отслеживание» / «Перейти к покупке»</td></tr>
+      <tr><td>G1</td><td>скрыт</td><td>«Создать и получить ссылку»</td></tr>
+      <tr><td>G2</td><td>скрыт</td><td>«Напомнить отстающим»</td></tr>
+      <tr><td>G3</td><td>скрыт</td><td>«Добавить пункт»</td></tr>
     </tbody>
   </table></div>
 
-  <h2 id="p1-5">5. Состояния экранов (states)</h2>
-  <p>Для каждого основного экрана предусмотреть:</p>
-  <ul>
-    <li><strong>Пустое</strong> (нет данных — напр. чек-лист не настроен).</li>
-    <li><strong>Загрузка</strong> (скелетон — серые плашки, без спиннер-анимации).</li>
-    <li><strong>Заполненное</strong> (основной кейс).</li>
-    <li><strong>Ошибка / нет доступа</strong> (не участник похода).</li>
-    <li><strong>Read-only гость</strong> (до присоединения видно ограниченно).</li>
-  </ul>
-  <p>В интерактивном варфрейме реализуются «заполненное» + ключевые пустые/гостевые состояния.</p>
+  <h2 id="p1-4">4. Компоненты варфрейма (low-fi kit)</h2>
+  <p>Минимальный набор примитивов (детальные UI-компоненты — на следующей стадии в <a href="../Дизайн-система/">дизайн-системе</a>).</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Компонент</th><th>Где</th><th>Описание (wireframe)</th><th>Состояния / варианты</th></tr></thead>
+    <tbody>
+      <tr><td><strong>TopBar</strong></td><td>все</td><td>Заголовок + подзаголовок + опц. <code>BackButton</code></td><td>с подзаголовком/без; с back/без</td></tr>
+      <tr><td><strong>TabBar</strong></td><td>P2–P6</td><td>4 таба: Обзор/Чек-лист/Маршрут/Билеты</td><td>активный / неактивный</td></tr>
+      <tr><td><strong>MainButton</strong></td><td>большинство</td><td>Прямоугольная кнопка действия снизу</td><td>активна / скрыта; метка по контексту (P6)</td></tr>
+      <tr><td><strong>TripCard</strong></td><td>P1, P2</td><td>Обложка-плейсхолдер, название, даты, точка сбора</td><td>приглашение (P1) / обзор (P2)</td></tr>
+      <tr><td><strong>ProgressBar</strong></td><td>P2, G2</td><td>Полоса прогресса + «X из Y» / «%»</td><td>мой / участника / средний по группе</td></tr>
+      <tr><td><strong>ChecklistGroup</strong></td><td>P3, G3</td><td>Заголовок категории + список пунктов</td><td>свёрнут / развёрнут (UI)</td></tr>
+      <tr><td><strong>ChecklistItem</strong></td><td>P3</td><td>Статус (○/·/◐/✓), название, «!» обязательный, › к карточке</td><td>4 статуса × обяз./нет × карточка/нет</td></tr>
+      <tr><td><strong>StatusToggle</strong></td><td>P3</td><td>Цикл по тапу: none→need→in_progress→have→none</td><td>4 значения</td></tr>
+      <tr><td><strong>GearSheet</strong></td><td>P4</td><td>Боттом-шит: описание, требования, фото, «Где купить»</td><td>открыт / закрыт</td></tr>
+      <tr><td><strong>MemberRow</strong></td><td>G2</td><td>Аватар, имя, город, мини-прогресс, «Напомнить»</td><td>отстающий (&lt;50%) / в норме</td></tr>
+      <tr><td><strong>StageRow</strong></td><td>P5</td><td>День, название этапа, дистанция/набор/время</td><td>—</td></tr>
+      <tr><td><strong>CityField + AlertCard</strong></td><td>P6</td><td>Поле города + карточка состояния алерта</td><td>выключен / включён</td></tr>
+      <tr><td><strong>Stepper</strong></td><td>G1</td><td>Шаги мастера (1 · Инфо / 2 · Чек-лист / 3 · Ссылка)</td><td>активный шаг</td></tr>
+      <tr><td><strong>EmptyState</strong></td><td>разное</td><td>Заштрихованный блок + подпись</td><td>—</td></tr>
+      <tr><td><strong>PayHint</strong></td><td>P3–P6, P4, G1</td><td>Серая плашка «💡 …» с точкой входа в монетизацию</td><td>модели A/B/C/D/E</td></tr>
+    </tbody>
+  </table></div>
+  <blockquote><strong>Иконки статусов</strong> (из варфрейма): <code>none</code> = пусто, <code>need</code> = <code>·</code>, <code>in_progress</code> = <code>◐</code>, <code>have</code> = <code>✓</code>. Цвет появится на UI; в варфрейме различаем формой + текстовой легендой (доступность).</blockquote>
 
-  <h2 id="p1-6">6. Контент и данные для варфрейма (демо-набор)</h2>
+  <h2 id="p1-5">5. Состояния экранов (states)</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Состояние</th><th>Описание</th><th>Где критично</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Пустое</strong></td><td>Нет данных (чек-лист не настроен, нет участников)</td><td>P3, G2, G3</td></tr>
+      <tr><td><strong>Загрузка</strong></td><td>Скелетон — серые плашки, без спиннер-анимации</td><td>P2, P3, G2</td></tr>
+      <tr><td><strong>Заполненное</strong></td><td>Основной кейс (реализован в варфрейме)</td><td>все</td></tr>
+      <tr><td><strong>Ошибка / нет доступа</strong></td><td>Не участник; истёк <code>initData</code>; нет прав</td><td>P2–P6</td></tr>
+      <tr><td><strong>Read-only гость</strong></td><td>До присоединения видно ограниченно (preview)</td><td>P1→P2</td></tr>
+      <tr><td><strong>Алерт выкл / вкл</strong></td><td>Два состояния билет-отслеживания</td><td>P6</td></tr>
+    </tbody>
+  </table></div>
+  <h4>Матрица состояний по экранам (приоритет реализации)</h4>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Экран</th><th>Пустое</th><th>Загрузка</th><th>Заполнено</th><th>Ошибка/доступ</th><th>Гость</th></tr></thead>
+    <tbody>
+      <tr><td>P1</td><td>—</td><td>○</td><td>✅</td><td>○</td><td>✅</td></tr>
+      <tr><td>P2</td><td>○</td><td>○</td><td>✅</td><td>○</td><td>○</td></tr>
+      <tr><td>P3</td><td>○</td><td>○</td><td>✅</td><td>○</td><td>—</td></tr>
+      <tr><td>P5</td><td>○</td><td>—</td><td>✅</td><td>—</td><td>—</td></tr>
+      <tr><td>P6</td><td>✅(выкл)</td><td>—</td><td>✅(вкл)</td><td>○</td><td>—</td></tr>
+      <tr><td>G1</td><td>✅</td><td>—</td><td>✅</td><td>—</td><td>—</td></tr>
+      <tr><td>G2</td><td>○</td><td>○</td><td>✅</td><td>—</td><td>—</td></tr>
+      <tr><td>G3</td><td>○</td><td>—</td><td>✅</td><td>—</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+  <p class="center"><small>✅ реализовано в варфрейме · ○ спецификация для UI · — неприменимо</small></p>
+
+  <h2 id="p1-6">6. Контент и демо-данные</h2>
+  <p>Демо-набор зашит в <a href="wireframe/app.js">wireframe/app.js</a> — он же служит контент-моделью для дизайна.</p>
   <ul>
-    <li>Поход: «Вулканы Камчатки», август 2026, точка сбора — Петропавловск-Камчатский.</li>
-    <li>Участники: 8–10 демо-имён с разным прогрессом.</li>
-    <li>Чек-лист: категории «Одежда», «Обувь», «Снаряжение», «Аптечка», «Документы» (~5–6 пунктов в каждой), часть — обязательные.</li>
-    <li>Маршрут: 3–4 демо-этапа с дистанцией/набором/временем.</li>
-    <li>Билеты: демо-город «Москва» → «Петропавловск-Камчатский», состояние «алерт активен».</li>
+    <li><strong>Поход:</strong> «Вулканы Камчатки», 12–22 августа 2026, сбор — Петропавловск-Камчатский, гид — Евгений Смолин, 9 участников.</li>
+    <li><strong>Чек-лист</strong> (<code>!</code> = обязательный): <em>Обувь</em> — Треккинговые ботинки <code>!</code>(карточка), Сменная обувь; <em>Снаряжение</em> — Рюкзак 60–80 л <code>!</code>(карточка), Спальник 0°C <code>!</code>(карточка), Коврик, Палки; <em>Одежда</em> — Мембранная куртка <code>!</code>(карточка), Термобельё; <em>Аптечка</em> — Личная аптечка <code>!</code>(карточка); <em>Документы</em> — Паспорт <code>!</code>, Страховка.</li>
+    <li><strong>Карточки снаряжения:</strong> ботинки, рюкзак, спальник, мембранная куртка, аптечка.</li>
+    <li><strong>Маршрут (4 этапа):</strong> Д1 Заброска (6 км, +300 м, 3 ч); Д2 Авачинский перевал (12 км, +900 м, 7 ч); Д3 Восхождение (9 км, +1200 м, 8 ч); Д4 Долина гейзеров — трансфер.</li>
+    <li><strong>Участники:</strong> Анна (Москва, 80%), Игорь (Казань, 60%), Лена (Новосибирск, 100%), Пётр (СПб, 30%), Маша (Сочи, 50%).</li>
+    <li><strong>Билеты:</strong> город вылета вводится → «Куда» = Петропавловск-Камчатский (фикс); демо «алерт активен», «от 18 900 ₽, цена ↓».</li>
   </ul>
+  <blockquote>Демо-данные покрывают граничные кейсы: отстающие (&lt;50%), полностью готовые (100%), обязательные/необязательные пункты, пункты с карточкой и без.</blockquote>
 
   <h2 id="p1-7">7. Доступность (baseline)</h2>
   <ul>
-    <li>Контраст текста к фону ≥ WCAG AA (даже в сером варфрейме).</li>
-    <li>Тач-таргеты ≥ 44×44px.</li>
-    <li>Текстовые подписи к иконкам-статусам (не только символ).</li>
-    <li>Логичный порядок фокуса; работоспособность с системным масштабом шрифта.</li>
+    <li>Контраст текста к фону ≥ <strong>WCAG AA</strong> (даже в сером варфрейме).</li>
+    <li>Тач-таргеты ≥ <strong>44×44px</strong> (статусы, табы, <code>MainButton</code>).</li>
+    <li><strong>Текстовые подписи к иконкам-статусам</strong> — не полагаемся только на форму/символ.</li>
+    <li>Логичный порядок фокуса; работа с системным масштабом шрифта.</li>
+    <li>Поддержка светлой/тёмной темы (в варфрейме — <code>prefers-color-scheme</code>, в проде — <code>themeParams</code>).</li>
+    <li>Семантика: заголовки в <code>TopBar</code>, осмысленные подписи кнопок.</li>
   </ul>
 
   <h2 id="p1-8">8. Что НЕ входит в эту стадию</h2>
@@ -239,21 +358,211 @@
     <li>❌ Финальный визуал, бренд, цвета, иллюстрации, иконки-в-стиле.</li>
     <li>❌ Анимации и микровзаимодействия.</li>
     <li>❌ Реальная карта/интеграции (в варфрейме — плейсхолдеры).</li>
-    <li>❌ Реальные платежи (показываем точки входа в монетизацию, без потоков оплаты).</li>
+    <li>❌ Реальные платежи (показываем точки входа, без потоков оплаты).</li>
   </ul>
-  <p>→ Всё это — следующая стадия (<strong>UI</strong>), материалы складываем в <a href="../Дизайн-система/">Дизайн-систему</a>.</p>
+  <p>→ Всё это — стадия <strong>UI</strong>, материалы в <a href="../Дизайн-система/">Дизайн-системе</a>. Хендофф — <a href="#part7">Часть 7</a>.</p>
 
   <h2 id="p1-9">9. Артефакты стадии</h2>
   <ul>
-    <li>Интерактивный варфрейм: <a href="wireframe/index.html">wireframe/index.html</a> (запуск — см. wireframe/README.md).</li>
-    <li>CJM: <a href="#part2">гид</a>, <a href="#part3">участник</a>.</li>
-    <li>Заготовка дизайн-системы: <a href="../Дизайн-система/">../Дизайн-система/README.md</a>.</li>
+    <li><strong>Интерактивный варфрейм:</strong> <a href="wireframe/index.html">wireframe/index.html</a> (открыть в браузере или <code>python -m http.server</code> в <code>wireframe/</code>).</li>
+    <li><strong>Этот документ:</strong> <code>.md</code> (мастер) + <code>.html</code> (зеркало).</li>
+    <li><strong>CJM:</strong> <a href="#part5">гид</a>, <a href="#part6">участник</a>.</li>
+    <li><strong>Дизайн-система:</strong> <a href="../Дизайн-система/">../Дизайн-система/README.md</a>.</li>
+    <li><strong>Правила совместной работы:</strong> <a href="WORKFLOW.md">WORKFLOW.md</a>.</li>
   </ul>
 
   <hr class="major">
 
   <!-- ================= ЧАСТЬ 2 ================= -->
-  <h1 class="part" id="part2">Часть 2 · CJM — Гид (организатор похода)</h1>
+  <h1 class="part" id="part2">Часть 2 · Детальные спецификации экранов</h1>
+  <p>Единый формат: <strong>Цель · Доступ · Layout · Элементы · Состояния · Взаимодействия · Монетизация · Трассировка · Заметки к UI</strong>. Layout — в терминах трёх зон каркаса: <code>TopBar</code> (сверху) · контент (скролл) · <code>MainButton</code> (снизу) + опц. <code>TabBar</code>.</p>
+
+  <div class="screen-spec" id="s0">
+    <h3>S0 · Каркас приложения</h3>
+    <ul>
+      <li><strong>Цель:</strong> контейнер мини-аппа: рамка, верхний бар, таб-бар, переключатель роли (демо), сброс состояния.</li>
+      <li><strong>Доступ:</strong> всегда.</li>
+      <li><strong>Layout:</strong> <code>phone-frame</code> → <code>TopBar</code> + область <code>screen</code> (скролл) + <code>TabBar</code> (условный) + <code>MainButton</code> (условная). Над рамкой — демо-панель роли и reset.</li>
+      <li><strong>Состояния:</strong> зависят от роли (<code>participant</code>→P1; <code>guide</code>→G1) и <code>joined</code>.</li>
+      <li><strong>Взаимодействия:</strong> смена роли сбрасывает на стартовый экран; reset обнуляет состояние, сохраняя роль.</li>
+      <li><strong>Заметки к UI:</strong> в проде демо-панель роли и навигатор убираются; роль — из <code>initData</code>.</li>
+    </ul>
+  </div>
+
+  <div class="screen-spec" id="sp1">
+    <h3>P1 · Вход / Join</h3>
+    <ul>
+      <li><strong>Цель:</strong> за 5 сек объяснить «что это и что делать», снять тревогу регистрации, дать одно действие.</li>
+      <li><strong>Доступ:</strong> любой по deep-link; до join — близко к read-only гостю.</li>
+      <li><strong>Layout:</strong> <code>TopBar</code> «Приглашение в поход» → обложка → название → даты + сбор → карточка гида → нота «вы войдёте как вы из Telegram, регистрация не нужна» → блок «что внутри». <code>MainButton</code>: <strong>«Присоединиться»</strong>.</li>
+      <li><strong>Состояния:</strong> заполнено (реализовано); гость (preview); ошибка (невалидный <code>initData</code>).</li>
+      <li><strong>Взаимодействия:</strong> <code>MainButton</code> → <code>join</code> → P2, появляется <code>TabBar</code>.</li>
+      <li><strong>Монетизация:</strong> нет (анти-паттерн: платный вход убивает виральность).</li>
+      <li><strong>Трассировка:</strong> FR-1.2, FR-1.3; JTBD-2; момент истины «открытие по ссылке». KPI: вход ≤ 30 сек.</li>
+      <li><strong>Заметки к UI:</strong> реальные имя/аватар из <code>initData</code>; реальная обложка <code>cover_url</code>.</li>
+    </ul>
+  </div>
+
+  <div class="screen-spec" id="sp2">
+    <h3>P2 · Обзор похода</h3>
+    <ul>
+      <li><strong>Цель:</strong> дать картину похода и личный прогресс сборов, увести в чек-лист.</li>
+      <li><strong>Доступ:</strong> участник после join.</li>
+      <li><strong>Layout:</strong> <code>TopBar</code> название + даты → обложка/карта → «мой прогресс сборов» (<code>ProgressBar</code>) → «о походе» (сбор/даты/участники/гид) → «готовность группы» (первые 3 + «…и ещё N»). <code>TabBar</code> виден. <code>MainButton</code>: <strong>«Перейти к чек-листу»</strong>.</li>
+      <li><strong>Состояния:</strong> заполнено (реализовано); загрузка; пустое (прогресс 0/0).</li>
+      <li><strong>Взаимодействия:</strong> <code>MainButton</code> → P3; табы → P3/P5/P6.</li>
+      <li><strong>Монетизация:</strong> косвенно — демонстрирует ценность Pro-сводки гида (модель A).</li>
+      <li><strong>Трассировка:</strong> FR-2.3; JTBD-2.</li>
+      <li><strong>Заметки к UI:</strong> решить, сколько группы показывать участнику (приватность vs. мотивация).</li>
+    </ul>
+  </div>
+
+  <div class="screen-spec" id="sp3">
+    <h3>P3 · Чек-лист</h3>
+    <ul>
+      <li><strong>Цель:</strong> отметить статус по каждому пункту в один тап, понять, что критично.</li>
+      <li><strong>Доступ:</strong> участник после join.</li>
+      <li><strong>Layout:</strong> <code>TopBar</code> «Чек-лист» + «X/Y собрано» → легенда статусов → нота-подсказка → группы категорий с <code>ChecklistItem</code> → <code>PayHint</code> (модель B). <code>TabBar</code> виден. <code>MainButton</code> <strong>скрыт</strong> (действие = тапы по статусам).</li>
+      <li><strong>Состояния:</strong> заполнено (реализовано); пустое (не настроен); загрузка.</li>
+      <li><strong>Взаимодействия:</strong> тап по статусу → цикл <code>none→need→in_progress→have→none</code> (оптимистично, в проде ресинк по WebSocket); тап <code>›</code> → P4 (боттом-шит).</li>
+      <li><strong>Монетизация:</strong> <code>PayHint</code> «Премиум (Stars): гайды + оффлайн» — модель <strong>B</strong>.</li>
+      <li><strong>Трассировка:</strong> FR-2.2, FR-2.4, FR-2.5; JTBD-2; момент истины «первая отметка».</li>
+      <li><strong>Заметки к UI:</strong> цветовое кодирование статусов; индикатор «обязательное не собрано»; индикатор синхронизации.</li>
+    </ul>
+  </div>
+
+  <div class="screen-spec" id="sp4">
+    <h3>P4 · Карточка снаряжения (bottom-sheet)</h3>
+    <ul>
+      <li><strong>Цель:</strong> объяснить, что покупать и на что смотреть; дать точку покупки.</li>
+      <li><strong>Доступ:</strong> участник, открывается с P3 (<code>›</code>).</li>
+      <li><strong>Layout (шит поверх P3):</strong> грип → название → описание → фото-плейсхолдер → «на что смотреть» → кнопка <strong>«Где купить (партнёр)»</strong> → <code>PayHint</code> (модель E) → «Закрыть».</li>
+      <li><strong>Состояния:</strong> открыт / закрыт (по backdrop, «Закрыть» или жесту).</li>
+      <li><strong>Взаимодействия:</strong> «Где купить» → демо-переход (в проде <code>partner_url</code> с меткой).</li>
+      <li><strong>Монетизация:</strong> партнёрская ссылка на снаряжение — модель <strong>E</strong>.</li>
+      <li><strong>Трассировка:</strong> FR-3.1, FR-3.2; JTBD-2.</li>
+      <li><strong>Заметки к UI:</strong> реальное фото; контент карточки редактируется гидом/админом (FR-3.3).</li>
+    </ul>
+  </div>
+
+  <div class="screen-spec" id="sp5">
+    <h3>P5 · Маршрут</h3>
+    <ul>
+      <li><strong>Цель:</strong> понять, что ждёт на маршруте (этапы, тайминг, сложность).</li>
+      <li><strong>Доступ:</strong> участник (v1.1).</li>
+      <li><strong>Layout:</strong> <code>TopBar</code> «Маршрут» + «N этапа · даты» → карта-плейсхолдер → нота «POI на UI-стадии» → список <code>StageRow</code> → <code>PayHint</code> (модель C). <code>MainButton</code> скрыт.</li>
+      <li><strong>Состояния:</strong> заполнено (структура); карта — плейсхолдер.</li>
+      <li><strong>Взаимодействия:</strong> на UI — тап по этапу/точке раскрывает заметки (вода/стоянки/опасности — модель FarOut).</li>
+      <li><strong>Монетизация:</strong> разовый гайд / оффлайн-карта за Stars — модель <strong>C</strong>.</li>
+      <li><strong>Трассировка:</strong> FR-5.1–5.3; JTBD-4.</li>
+      <li><strong>Заметки к UI:</strong> карта MapLibre/Mapbox (открытый вопрос); профиль высот; POI с заметками.</li>
+    </ul>
+  </div>
+
+  <div class="screen-spec" id="sp6">
+    <h3>P6 · Билеты</h3>
+    <ul>
+      <li><strong>Цель:</strong> снять тревогу «билеты ушли за час» — настроить отслеживание и поймать окно.</li>
+      <li><strong>Доступ:</strong> участник (v1.1).</li>
+      <li><strong>Layout:</strong> <code>TopBar</code> «Билеты» + сбор → нота → поле «Ваш город вылета» → поле «Куда» (disabled) → при вкл.: карточка «🔔 Отслеживание включено» + цена + <code>PayHint</code> (модель D); при выкл.: <code>EmptyState</code>. <code>MainButton</code>: <strong>«Включить отслеживание» ↔ «Перейти к покупке»</strong>.</li>
+      <li><strong>Состояния:</strong> алерт выключен / включён — оба реализованы.</li>
+      <li><strong>Взаимодействия:</strong> ввод города сохраняется; <code>MainButton</code> сначала включает, затем ведёт к покупке.</li>
+      <li><strong>Монетизация:</strong> партнёрская ссылка на билеты — модель <strong>D</strong> (не несущая).</li>
+      <li><strong>Трассировка:</strong> FR-6.1–6.3; JTBD-3; момент истины «первый билет-алерт».</li>
+      <li><strong>Заметки к UI:</strong> реальные цены/ссылки через партнёра; пуш-алерт через бота.</li>
+    </ul>
+  </div>
+
+  <div class="screen-spec" id="sg1">
+    <h3>G1 · Создание похода (мастер)</h3>
+    <ul>
+      <li><strong>Цель:</strong> гид за ≤ 10 мин создаёт поход и получает ссылку — «не сложнее таблицы».</li>
+      <li><strong>Доступ:</strong> гид.</li>
+      <li><strong>Layout:</strong> <code>TopBar</code> «Новый поход» + «шаг X из 3» → <code>Stepper</code> (1·Инфо / 2·Чек-лист / 3·Ссылка) → поля: название, даты, точка сбора, выбор шаблона → нота → <code>PayHint</code> (модель A). <code>MainButton</code>: <strong>«Создать и получить ссылку»</strong>.</li>
+      <li><strong>Состояния:</strong> шаг 1 реализован; шаги 2–3 — спецификация (применение шаблона, экран ссылки + share).</li>
+      <li><strong>Взаимодействия:</strong> «Создать» → демо: ссылка скопирована → G2.</li>
+      <li><strong>Монетизация:</strong> «бесплатно до выезда; Pro-доступ — оплата гида» — модель <strong>A</strong> (несущая).</li>
+      <li><strong>Трассировка:</strong> FR-1.1, FR-1.2, FR-2.1; JTBD-1, 5; момент истины «первая настройка». KPI: создание ≤ 10 мин.</li>
+      <li><strong>Заметки к UI:</strong> загрузка обложки; экран «шаг 3» с готовой ссылкой и нативным шерингом.</li>
+    </ul>
+  </div>
+
+  <div class="screen-spec" id="sg2">
+    <h3>G2 · Сводка готовности</h3>
+    <ul>
+      <li><strong>Цель:</strong> увидеть готовность всей группы одним взглядом и пингануть отстающих.</li>
+      <li><strong>Доступ:</strong> только <code>guide</code> (и <code>co_guide</code>).</li>
+      <li><strong>Layout:</strong> <code>TopBar</code> «Готовность группы» + «N участников» → «средняя готовность» (<code>ProgressBar</code> + «%, K отстают») → список <code>MemberRow</code> (аватар, имя, город, %, «Напомнить») → нота. <code>MainButton</code>: <strong>«Напомнить отстающим»</strong>.</li>
+      <li><strong>Состояния:</strong> заполнено (реализовано); пустое; загрузка.</li>
+      <li><strong>Взаимодействия:</strong> «Напомнить» → демо; в проде <code>POST /trips/:id/nudge</code>.</li>
+      <li><strong>Монетизация:</strong> сам экран — ценность Pro-доступа (модель A).</li>
+      <li><strong>Трассировка:</strong> FR-4.1–4.3; JTBD-1; момент истины «первая сводка». KPI: конверсия в Pro ≥ 30%.</li>
+      <li><strong>Заметки к UI:</strong> фильтр «не собрал обязательное»; сортировка по %; цветовая индикация.</li>
+    </ul>
+  </div>
+
+  <div class="screen-spec" id="sg3">
+    <h3>G3 · Чек-лист (вид гида)</h3>
+    <ul>
+      <li><strong>Цель:</strong> управлять составом чек-листа (пункты, категории, обязательность, рекомендации).</li>
+      <li><strong>Доступ:</strong> роль <code>guide</code>.</li>
+      <li><strong>Layout:</strong> <code>TopBar</code> «Чек-лист похода» + «вид гида · редактирование» → нота → группы категорий с пунктами (название + <code>!</code> + статус рекомендации + <code>⋯</code>). <code>MainButton</code>: <strong>«Добавить пункт»</strong>.</li>
+      <li><strong>Состояния:</strong> заполнено (реализовано); пустое (новый поход); редактирование — спецификация.</li>
+      <li><strong>Взаимодействия:</strong> «Добавить пункт» → демо; <code>⋯</code> → действия над пунктом (UI).</li>
+      <li><strong>Монетизация:</strong> нет прямой; усиливает удержание гида (шаблоны — A/F).</li>
+      <li><strong>Трассировка:</strong> FR-2.1, FR-2.5, FR-3.3; JTBD-1, 5.</li>
+      <li><strong>Заметки к UI:</strong> drag-and-drop порядка; редактор карточки; сохранение как шаблон (v1.2).</li>
+    </ul>
+  </div>
+
+  <hr class="major">
+
+  <!-- ================= ЧАСТЬ 3 ================= -->
+  <h1 class="part" id="part3">Часть 3 · Монетизация в интерфейсе</h1>
+  <p>Дизайн <strong>показывает точки входа</strong> в монетизацию, но без потоков оплаты. Реализация — <a href="../04_Монетизация_и_JTBD.md">Монетизация и JTBD</a>, <a href="../06_ТЗ_Telegram_MiniApp.md">ТЗ §7</a>. В варфрейме — серые <code>PayHint</code>-плашки «💡 …».</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Модель</th><th>Где в UI</th><th>Канал оплаты</th><th>Как показано в варфрейме</th><th>Приоритет</th></tr></thead>
+    <tbody>
+      <tr><td><strong>A — B2B гид за поход</strong></td><td>G1, G2</td><td>Payments 2.0 (₽) / Stars</td><td><code>PayHint</code> «бесплатно до выезда; Pro — оплата гида»</td><td>🟢 #1 несущая</td></tr>
+      <tr><td><strong>B — B2C подписка участника</strong></td><td>P3</td><td>Telegram Stars</td><td><code>PayHint</code> «Премиум: гайды + оффлайн»</td><td>🟢 #2</td></tr>
+      <tr><td><strong>C — разовый гайд/оффлайн</strong></td><td>P5</td><td>Telegram Stars</td><td><code>PayHint</code> «гайд / оффлайн-карта за Stars»</td><td>🟡 #3</td></tr>
+      <tr><td><strong>D — комиссия с билетов</strong></td><td>P6</td><td>Внешний партнёр</td><td><code>PayHint</code> «ссылка на покупку — партнёрская»</td><td>🟢 #2 доп.</td></tr>
+      <tr><td><strong>E — партнёрка снаряжения</strong></td><td>P4</td><td>Партнёр / Payments 2.0</td><td>кнопка «Где купить» + <code>PayHint</code></td><td>🟡 #3</td></tr>
+    </tbody>
+  </table></div>
+  <h4>Дизайн-правила монетизации (анти-паттерны)</h4>
+  <ul>
+    <li>❌ Не делать платным вход участника по ссылке — убивает виральность.</li>
+    <li>❌ Не делать билеты несущей выручкой в UI (хрупкая зависимость от партнёра).</li>
+    <li>❌ Не показывать агрессивную рекламу в нишевом B2B-продукте.</li>
+    <li>✅ Апселлы — ненавязчивые серые плашки рядом с релевантной ценностью, не блокируют ядро.</li>
+  </ul>
+
+  <hr class="major">
+
+  <!-- ================= ЧАСТЬ 4 ================= -->
+  <h1 class="part" id="part4">Часть 4 · Трассировка: дизайн ↔ требования</h1>
+  <p>Связь экранов с эпиками/FR <a href="../05_BRD.md">BRD</a>, сценариями <a href="../04_Монетизация_и_JTBD.md">JTBD</a> и метриками: каждый экран обоснован требованием, каждое MVP-требование покрыто экраном.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Экран</th><th>Эпик (BRD §4)</th><th>FR (BRD §5)</th><th>JTBD</th><th>KPI / момент истины</th></tr></thead>
+    <tbody>
+      <tr><td>P1 Вход</td><td>E1 Пространство похода</td><td>FR-1.2, 1.3, 1.4</td><td>JTBD-2</td><td>Вход ≤ 30 сек; «открытие по ссылке»</td></tr>
+      <tr><td>P2 Обзор</td><td>E1, E2</td><td>FR-2.3</td><td>JTBD-2</td><td>Вовлечение в чек-лист</td></tr>
+      <tr><td>P3 Чек-лист</td><td>E2 Совместный чек-лист</td><td>FR-2.2, 2.4, 2.5</td><td>JTBD-2</td><td>≥ 70% ведут чек-лист; «первая отметка»</td></tr>
+      <tr><td>P4 Карточка</td><td>E3 Рекомендации</td><td>FR-3.1, 3.2</td><td>JTBD-2</td><td>—</td></tr>
+      <tr><td>P5 Маршрут</td><td>E5 Маршрут (v1.1)</td><td>FR-5.1–5.3</td><td>JTBD-4</td><td>—</td></tr>
+      <tr><td>P6 Билеты</td><td>E6 Билеты (v1.1)</td><td>FR-6.1–6.3</td><td>JTBD-3</td><td>CR алерт→покупка; «первый билет-алерт»</td></tr>
+      <tr><td>G1 Создание</td><td>E1, E2, E7</td><td>FR-1.1, 1.2, 2.1, 7.1</td><td>JTBD-1, 5</td><td>Создание ≤ 10 мин; «первая настройка»</td></tr>
+      <tr><td>G2 Сводка</td><td>E4 Сводка гида</td><td>FR-4.1–4.3</td><td>JTBD-1</td><td>Конверсия в Pro ≥ 30%; «первая сводка»</td></tr>
+      <tr><td>G3 Чек-лист гида</td><td>E2, E3</td><td>FR-2.1, 2.5, 3.3</td><td>JTBD-1, 5</td><td>Возврат гида ≥ 50%</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>Покрытие MVP (E1+E2+E3+E4+E7A):</strong> ✅ P1, P2, P3, P4, G1, G2, G3 — все MVP-эпики имеют экраны. P5/P6 — задел под v1.1.</p>
+
+  <hr class="major">
+
+  <!-- ================= ЧАСТЬ 5 ================= -->
+  <h1 class="part" id="part5">Часть 5 · CJM — Гид (организатор похода)</h1>
   <p><strong>Роль: @requirements-analyst</strong> · продукт: «Тропа» (Telegram Mini App) · стадия: дизайн-требования</p>
   <blockquote>Customer Journey Map для роли <strong>Гид</strong>. Гид — платящий и решающий пользователь, главный канал дистрибуции. См. JTBD-1 и JTBD-5 в <a href="../04_Монетизация_и_JTBD.md">Монетизация и JTBD</a>.</blockquote>
   <p><strong>Персона:</strong> Евгений, коммерческий гид (прообраз — <a href="https://www.instagram.com/smolin_guide">@smolin_guide</a>, Serratravel). Ведёт 5–15 походов в год, группы 8–14 человек из разных городов. Сейчас: Google-таблица + Telegram-чат + личные сообщения по билетам.</p>
@@ -269,15 +578,15 @@
       <tr><td><strong>Эмоции</strong></td><td>😐 скепсис</td><td>🙂 интерес / ⚠️ тревога сложности</td><td>😟 страх отвала группы</td><td>🙂 контроль</td><td>😀 уверенность</td><td>😍 лояльность / 😕 разочарование</td></tr>
       <tr><td><strong>Боли (pains)</strong></td><td>«Не хочу учить новое»</td><td>Долгая настройка убьёт мотивацию</td><td>Участники не дойдут до приложения</td><td>Разрозненные вопросы в чате</td><td>Нет единой картины готовности</td><td>Снова всё руками для нового похода</td></tr>
       <tr><td><strong>Возможности (продукт)</strong></td><td>Соц.док-во: «гиды уже используют»</td><td>Мастер ≤10 мин, готовые шаблоны</td><td>Вход участника в 1 тап (initData)</td><td>Чек-лист + рекомендации в одном месте</td><td>Дашборд %-готовности + пинг</td><td>Сохранение шаблона, клонирование похода</td></tr>
-      <tr><td><strong>Экран варфрейма</strong></td><td>— (вход в бот)</td><td><code>G1 Создание похода</code></td><td><code>G1 → share</code></td><td><code>G3 Чек-лист (гид)</code></td><td><code>G2 Сводка готовности</code></td><td><code>Кабинет/шаблоны (v1.2)</code></td></tr>
+      <tr><td><strong>Экран варфрейма</strong></td><td>— (вход в бот)</td><td><code><a href="#sg1">G1 Создание похода</a></code></td><td><code>G1 → share</code></td><td><code><a href="#sg3">G3 Чек-лист (гид)</a></code></td><td><code><a href="#sg2">G2 Сводка готовности</a></code></td><td><code>Кабинет/шаблоны (v1.2)</code></td></tr>
     </tbody>
   </table></div>
 
   <h2>Моменты истины (Moments of Truth)</h2>
   <ol>
-    <li><strong>Первая настройка похода</strong> — если дольше/сложнее таблицы, гид не вернётся. → Мастер с готовым шаблоном, минимум полей.</li>
-    <li><strong>Заход первого участника по ссылке</strong> — если участник «застрял» на входе, гид винит продукт. → Вход в 1 тап, без формы.</li>
-    <li><strong>Первая сводка готовности</strong> — момент «вау, я вижу всю группу разом». → Простой и наглядный дашборд.</li>
+    <li><strong>Первая настройка похода</strong> — если дольше/сложнее таблицы, гид не вернётся. → Мастер с готовым шаблоном, минимум полей. (<a href="#sg1">G1</a>)</li>
+    <li><strong>Заход первого участника по ссылке</strong> — если участник «застрял» на входе, гид винит продукт. → Вход в 1 тап. (<a href="#sp1">P1</a>)</li>
+    <li><strong>Первая сводка готовности</strong> — момент «вау, я вижу всю группу разом». → Простой дашборд. (<a href="#sg2">G2</a>)</li>
   </ol>
 
   <h2>Барьеры и решения</h2>
@@ -301,8 +610,8 @@
 
   <hr class="major">
 
-  <!-- ================= ЧАСТЬ 3 ================= -->
-  <h1 class="part" id="part3">Часть 3 · CJM — Участник похода</h1>
+  <!-- ================= ЧАСТЬ 6 ================= -->
+  <h1 class="part" id="part6">Часть 6 · CJM — Участник похода</h1>
   <p><strong>Роль: @requirements-analyst</strong> · продукт: «Тропа» (Telegram Mini App) · стадия: дизайн-требования</p>
   <blockquote>Customer Journey Map для роли <strong>Участник</strong>. См. JTBD-2/3/4 в <a href="../04_Монетизация_и_JTBD.md">Монетизация и JTBD</a>.</blockquote>
   <p><strong>Персона:</strong> Аня, 29 лет, идёт в серьёзный поход впервые/во второй раз. Живёт в другом городе, не профи в снаряжении, боится забыть критичную вещь и упустить дешёвые билеты. Telegram — основной мессенджер.</p>
@@ -318,15 +627,15 @@
       <tr><td><strong>Эмоции</strong></td><td>🤔 настороженность</td><td>😀 приятно (без регистрации)</td><td>😟 растерянность новичка</td><td>🙂 прогресс, контроль</td><td>😰 тревога упустить → 😌 облегчение</td><td>🙂 предвкушение</td><td>😍 благодарность</td></tr>
       <tr><td><strong>Боли (pains)</strong></td><td>«Лень регистрироваться»</td><td>Формы, пароли, ввод телефона</td><td>Непонятно, что покупать и зачем</td><td>Легко забыть пункт; статус теряется</td><td>«Билеты ушли за час» (цитата вводных)</td><td>Маршрут только текстом у гида</td><td>Нет связи на маршруте</td></tr>
       <tr><td><strong>Возможности (продукт)</strong></td><td>Открытие в 1 тап из чата</td><td>Авто-вход по initData, имя/аватар сразу</td><td>Рекомендация по каждому пункту</td><td>Простые статусы в 1 тап, прогресс группы</td><td>Алерт в Telegram + готовая ссылка</td><td>Этапы, профиль, заметки на точках</td><td>Оффлайн-кэш чек-листа и карты</td></tr>
-      <tr><td><strong>Экран варфрейма</strong></td><td>— (ссылка в чате)</td><td><code>P1 Вход / Join</code></td><td><code>P3 Чек-лист</code> + <code>P4 Карточка снаряжения</code></td><td><code>P3 Чек-лист (статусы)</code></td><td><code>P6 Билеты</code></td><td><code>P5 Маршрут</code></td><td><code>Оффлайн (v1.2)</code></td></tr>
+      <tr><td><strong>Экран варфрейма</strong></td><td>— (ссылка в чате)</td><td><code><a href="#sp1">P1 Вход / Join</a></code></td><td><code><a href="#sp3">P3 Чек-лист</a></code> + <code><a href="#sp4">P4 Карточка</a></code></td><td><code>P3 Чек-лист (статусы)</code></td><td><code><a href="#sp6">P6 Билеты</a></code></td><td><code><a href="#sp5">P5 Маршрут</a></code></td><td><code>Оффлайн (v1.2)</code></td></tr>
     </tbody>
   </table></div>
 
   <h2>Моменты истины (Moments of Truth)</h2>
   <ol>
-    <li><strong>Открытие по ссылке</strong> — если непонятно «что это и что делать» за 5 секунд (принцип Думона), участник вернётся в чат. → Чистый экран входа с явным следующим шагом.</li>
-    <li><strong>Первая отметка в чек-листе</strong> — ощущение «я двигаюсь». → Тап = смена статуса, мгновенно, без перезагрузки.</li>
-    <li><strong>Первый билет-алерт</strong> — снимает главную тревогу. → Чёткий пуш + кнопка покупки.</li>
+    <li><strong>Открытие по ссылке</strong> — если непонятно «что это и что делать» за 5 секунд (Думон), участник вернётся в чат. → Чистый экран входа с явным следующим шагом. (<a href="#sp1">P1</a>)</li>
+    <li><strong>Первая отметка в чек-листе</strong> — ощущение «я двигаюсь». → Тап = смена статуса, мгновенно. (<a href="#sp3">P3</a>)</li>
+    <li><strong>Первый билет-алерт</strong> — снимает главную тревогу. → Чёткий пуш + кнопка покупки. (<a href="#sp6">P6</a>)</li>
   </ol>
 
   <h2>Барьеры и решения</h2>
@@ -346,12 +655,67 @@
     <li>Доля участников, активно ведущих чек-лист до выезда ≥ 70%.</li>
     <li>CR алерт → покупка билета (для монетизации D).</li>
   </ul>
+
+  <hr class="major">
+
+  <!-- ================= ЧАСТЬ 7 ================= -->
+  <h1 class="part" id="part7">Часть 7 · Переход к UI-стадии (хендофф)</h1>
+  <p>Что забирает UI-стадия из варфрейма и что добавляет. Материалы — в <a href="../Дизайн-система/">Дизайн-системе</a>.</p>
+  <h4>Готово в варфрейме (вход для UI)</h4>
+  <ul>
+    <li>Карта экранов S0, P1–P6, G1–G3 и их назначение.</li>
+    <li>Навигационная модель (табы / <code>MainButton</code> / <code>BackButton</code> / боттом-шит).</li>
+    <li>Состав компонентов (low-fi kit) и их состояния.</li>
+    <li>Контент-модель и демо-данные.</li>
+    <li>Трассировка к требованиям и KPI.</li>
+  </ul>
+  <h4>Добавляет UI-стадия</h4>
+  <ul>
+    <li>Бренд, палитра, типографика, иконки, иллюстрации.</li>
+    <li>Темизация под <code>themeParams</code> (светлая/тёмная, акцент клиента).</li>
+    <li>Цветовое кодирование статусов, индикаторы синхронизации.</li>
+    <li>Анимации/микровзаимодействия.</li>
+    <li>Реальная карта (MapLibre/Mapbox), профиль высот, POI.</li>
+    <li>Финальные платёжные потоки (Stars / Payments 2.0) вместо <code>PayHint</code>.</li>
+    <li>Полный набор состояний (загрузка/ошибка/пустое) для всех экранов.</li>
+  </ul>
+  <h4>Чек-лист готовности к UI</h4>
+  <ul>
+    <li>☐ Все MVP-экраны имеют согласованный варфрейм.</li>
+    <li>☐ Состояния (пустое/загрузка/ошибка) специфицированы для каждого MVP-экрана.</li>
+    <li>☐ Компоненты варфрейма сопоставлены с Telegram UI Kit (<a href="../06_ТЗ_Telegram_MiniApp.md">ТЗ §2</a>).</li>
+    <li>☐ Контент рекомендаций по снаряжению определён (кто наполняет — открытый вопрос BRD §11).</li>
+  </ul>
+
+  <hr class="major">
+
+  <!-- ================= ЧАСТЬ 8 ================= -->
+  <h1 class="part" id="part8">Часть 8 · Открытые дизайн-вопросы</h1>
+  <p>Решения, влияющие на дизайн, которые нужно закрыть до/во время UI-стадии (связаны с <a href="../05_BRD.md">BRD §11</a> и <a href="../06_ТЗ_Telegram_MiniApp.md">ТЗ §11</a>):</p>
+  <ol>
+    <li><strong>Сколько «готовности группы» показывать участнику на P2?</strong> Полный список vs. агрегат vs. только свой прогресс (приватность vs. социальное давление).</li>
+    <li><strong>Карта на P5:</strong> MapLibre (бесплатно, больше работы) vs. Mapbox (быстрее, платно).</li>
+    <li><strong>Кто наполняет карточки снаряжения (P4)</strong> на старте — гид или мы? Влияет на редактор в G3.</li>
+    <li><strong>Цена/упаковка Pro для гида</strong> (per-trip / per-seat / подписка) — влияет на формулировки <code>PayHint</code>.</li>
+    <li><strong>Глубина онбординга на P1</strong> — мини-онбординг или один экран (риск против «понятно за 5 сек»).</li>
+    <li><strong>Поведение табов до join</strong> — скрывать (текущее) или показывать заблокированными как тизер.</li>
+  </ol>
+
+  <hr class="major">
+
+  <h2 id="history">История версий</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Версия</th><th>Дата</th><th>Изменения</th></tr></thead>
+    <tbody>
+      <tr><td>0.1</td><td>2026-06-01</td><td>Первичная консолидация трёх источников (01 + 02/03 CJM) в один документ (.md + .html)</td></tr>
+      <tr><td>0.2</td><td>2026-06-01</td><td>Расширение: Часть 0 (контекст/цели/ограничения/персоны), Часть 2 (детальные спецификации 10 экранов), Часть 3 (монетизация в UI), Часть 4 (трассировка), Часть 7 (хендофф), Часть 8 (открытые вопросы); обоснование данными BRD/ТЗ/JTBD/варфрейма</td></tr>
+    </tbody>
+  </table></div>
 </main>
 </div>
 
 <footer>
-  Сводный дизайн-документ — «Тропа» (Telegram Mini App). Сгенерирован из 01_Дизайн-требования.md, 02_CJM_Гид.md, 03_CJM_Участник.md.
-  Самодостаточный HTML — открывается в любом браузере без интернета.
+  Сводный дизайн-документ — «Тропа» (Telegram Mini App), версия 0.2. Мастер — <code>00_Сводный_дизайн-документ.md</code>; этот HTML — зеркало. Самодостаточный файл, открывается в любом браузере без интернета. Правила совместной работы — <a href="WORKFLOW.md">WORKFLOW.md</a>.
 </footer>
 </body>
 </html>
