@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тропа · Интерактивный варфрейм (Telegram Mini App)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="layout">
+    <!-- Боковая панель управления прототипом (вне «телефона») -->
+    <aside class="sidebar">
+      <h1 class="brand">«Тропа» · варфрейм</h1>
+      <p class="muted">Низкодетальный интерактивный прототип Telegram Mini App. Без UI и анимаций — только структура и логика.</p>
+
+      <div class="role-switch" id="roleSwitch">
+        <button class="role-btn is-active" data-role="participant">👤 Участник</button>
+        <button class="role-btn" data-role="guide">🧭 Гид</button>
+      </div>
+
+      <nav class="screen-nav" id="screenNav"><!-- список экранов рендерится JS --></nav>
+
+      <button class="reset-btn" id="resetBtn">↺ Сбросить состояние</button>
+      <p class="muted small">Подсказка: статусы в чек-листе переключаются по тапу. Демо-данные сбрасываются кнопкой выше.</p>
+    </aside>
+
+    <!-- «Телефон» -->
+    <main class="stage">
+      <div class="phone" id="phone">
+        <div class="tg-statusbar"><span>9:41</span><span>Telegram Mini App</span><span>▮▮▮</span></div>
+        <div class="topbar" id="topbar"></div>
+        <div class="screen" id="screen"><!-- контент экрана --></div>
+        <div class="tabbar" id="tabbar"></div>
+        <button class="main-button" id="mainButton"></button>
+      </div>
+      <!-- боттом-шит (карточка снаряжения) -->
+      <div class="sheet-backdrop" id="sheetBackdrop" hidden>
+        <div class="sheet" id="sheet"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

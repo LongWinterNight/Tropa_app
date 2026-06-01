@@ -1,0 +1,126 @@
+/* «Тропа» — интерактивный варфрейм. Серый wireframe-язык, без анимаций.
+   Токены здесь намеренно нейтральные; цвет/бренд придут на UI-стадии (см. ../../Дизайн-система). */
+:root{
+  --ink:#222;          /* основной текст */
+  --ink-2:#666;        /* вторичный текст */
+  --ink-3:#999;        /* третичный/плейсхолдер */
+  --line:#bbb;         /* границы */
+  --line-2:#ddd;       /* мягкие границы */
+  --bg:#f4f4f4;        /* фон страницы */
+  --paper:#fff;        /* фон экрана */
+  --fill:#e9e9e9;      /* заливка блоков/плейсхолдеров */
+  --fill-2:#f0f0f0;
+  --accent:#444;       /* «акцент» = тёмно-серый (без цвета на этой стадии) */
+  --radius:10px;
+  --gap:12px;
+  --tap:44px;          /* минимальный тач-таргет */
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{font-family:var(--font);color:var(--ink);background:var(--bg);font-size:15px;line-height:1.4;}
+button{font-family:inherit;cursor:pointer;}
+.muted{color:var(--ink-2);}
+.small{font-size:12px;}
+
+/* ---------- Раскладка ---------- */
+.layout{display:flex;min-height:100vh;align-items:flex-start;}
+.sidebar{width:300px;flex:0 0 300px;padding:20px;border-right:1px solid var(--line-2);background:var(--paper);position:sticky;top:0;height:100vh;overflow:auto;}
+.brand{font-size:16px;margin:0 0 8px;}
+.stage{flex:1;display:flex;justify-content:center;align-items:flex-start;padding:32px 16px;position:relative;}
+
+/* ---------- Боковая навигация прототипа ---------- */
+.role-switch{display:flex;gap:8px;margin:16px 0;}
+.role-btn{flex:1;padding:10px;border:1px solid var(--line);background:var(--paper);border-radius:8px;font-size:13px;}
+.role-btn.is-active{background:var(--accent);color:#fff;border-color:var(--accent);}
+.screen-nav{display:flex;flex-direction:column;gap:4px;margin:8px 0 16px;}
+.nav-item{text-align:left;padding:9px 10px;border:1px dashed var(--line);background:var(--paper);border-radius:6px;font-size:13px;color:var(--ink);}
+.nav-item.is-active{background:var(--fill);border-style:solid;font-weight:600;}
+.nav-item .tag{color:var(--ink-3);font-size:11px;margin-right:6px;}
+.reset-btn{width:100%;padding:9px;border:1px solid var(--line);background:var(--paper);border-radius:6px;font-size:13px;margin:4px 0 12px;}
+
+/* ---------- Телефон ---------- */
+.phone{width:390px;min-height:760px;background:var(--paper);border:1px solid var(--line);border-radius:28px;
+  box-shadow:0 0 0 8px #fff,0 0 0 9px var(--line-2);overflow:hidden;position:relative;display:flex;flex-direction:column;}
+.tg-statusbar{display:flex;justify-content:space-between;padding:8px 18px;font-size:11px;color:var(--ink-3);background:var(--fill-2);}
+.topbar{min-height:48px;display:flex;align-items:center;gap:10px;padding:0 14px;border-bottom:1px solid var(--line-2);font-weight:600;}
+.topbar .back{border:none;background:none;font-size:18px;color:var(--ink-2);padding:6px;margin-left:-6px;}
+.topbar .sub{font-weight:400;color:var(--ink-2);font-size:12px;}
+.screen{flex:1;overflow:auto;padding:14px;}
+.tabbar{display:flex;border-top:1px solid var(--line-2);}
+.tabbar[hidden]{display:none;}
+.tab{flex:1;padding:10px 4px;text-align:center;font-size:11px;color:var(--ink-2);background:none;border:none;border-top:2px solid transparent;}
+.tab.is-active{color:var(--ink);border-top-color:var(--accent);font-weight:600;}
+.tab .ic{display:block;font-size:16px;margin-bottom:2px;}
+.main-button{margin:0;border:none;background:var(--accent);color:#fff;padding:15px;font-size:15px;font-weight:600;border-radius:0;}
+.main-button[hidden]{display:none;}
+
+/* ---------- Примитивы варфрейма ---------- */
+.ph{background:repeating-linear-gradient(45deg,var(--fill),var(--fill) 8px,var(--fill-2) 8px,var(--fill-2) 16px);
+  border:1px dashed var(--line);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;color:var(--ink-3);font-size:12px;}
+.cover{height:120px;margin-bottom:12px;}
+.h2{font-size:17px;font-weight:700;margin:0 0 2px;}
+.meta{color:var(--ink-2);font-size:13px;margin:0 0 12px;}
+.row{display:flex;align-items:center;gap:10px;}
+.section-title{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-3);margin:18px 0 8px;}
+.card{border:1px solid var(--line-2);border-radius:var(--radius);padding:12px;margin-bottom:10px;background:var(--paper);}
+.note{border:1px dashed var(--line);border-radius:var(--radius);padding:10px 12px;background:var(--fill-2);color:var(--ink-2);font-size:13px;}
+
+/* прогресс */
+.progress{height:10px;background:var(--fill);border-radius:6px;overflow:hidden;border:1px solid var(--line-2);}
+.progress > i{display:block;height:100%;background:var(--accent);}
+.progress-label{font-size:12px;color:var(--ink-2);margin-top:4px;}
+
+/* чек-лист */
+.item{display:flex;align-items:center;gap:12px;min-height:var(--tap);padding:8px 4px;border-bottom:1px solid var(--line-2);}
+.item:last-child{border-bottom:none;}
+.status{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:13px;background:var(--paper);color:var(--ink-2);}
+.status.s-have{background:var(--accent);border-color:var(--accent);color:#fff;}
+.status.s-progress{border-color:var(--accent);color:var(--accent);}
+.status.s-need{border-style:dashed;}
+.item .title{flex:1;}
+.item .req{font-size:10px;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--ink-2);}
+.item .chev{color:var(--ink-3);border:none;background:none;font-size:16px;padding:6px;}
+.statuskey{display:flex;gap:14px;font-size:12px;color:var(--ink-2);margin:6px 0 2px;flex-wrap:wrap;}
+.statuskey span{display:flex;align-items:center;gap:5px;}
+.dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);display:inline-block;}
+.dot.s-have{background:var(--accent);border-color:var(--accent);}
+.dot.s-progress{border-color:var(--accent);}
+.dot.s-need{border-style:dashed;}
+
+/* участники (сводка гида) */
+.member{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line-2);}
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--fill);border:1px dashed var(--line);flex:0 0 auto;display:flex;align-items:center;justify-content:center;color:var(--ink-3);font-size:12px;}
+.member .who{flex:1;}
+.member .who small{color:var(--ink-2);}
+.mini-progress{width:90px;}
+.btn-ghost{border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:6px 10px;font-size:12px;color:var(--ink);}
+
+/* поля ввода (мастер, билеты) */
+.field{margin-bottom:12px;}
+.field label{display:block;font-size:12px;color:var(--ink-2);margin-bottom:4px;}
+.field input,.field select,.field textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;font-size:14px;background:var(--paper);font-family:inherit;}
+.stepper{display:flex;gap:6px;margin-bottom:14px;}
+.stepper .st{flex:1;text-align:center;font-size:11px;color:var(--ink-3);padding-bottom:6px;border-bottom:2px solid var(--line-2);}
+.stepper .st.is-active{color:var(--ink);border-bottom-color:var(--accent);font-weight:600;}
+
+/* маршрут */
+.stage-row{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line-2);}
+.stage-row .day{width:42px;height:42px;border-radius:8px;background:var(--fill);border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;flex:0 0 auto;font-size:11px;color:var(--ink-2);text-align:center;}
+.stage-row .stats{font-size:12px;color:var(--ink-2);margin-top:3px;}
+
+/* боттом-шит */
+.sheet-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.28);display:flex;align-items:flex-end;justify-content:center;}
+.sheet-backdrop[hidden]{display:none;}
+.sheet{width:390px;max-width:100%;background:var(--paper);border-radius:18px 18px 0 0;padding:16px;border:1px solid var(--line);border-bottom:none;max-height:80%;overflow:auto;}
+.sheet .grip{width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 12px;}
+.sheet .close{position:absolute;}
+
+/* бейдж монетизации (точка входа, без реальной оплаты) */
+.pay-hint{font-size:11px;color:var(--ink-3);border:1px dashed var(--line);border-radius:6px;padding:6px 8px;margin-top:8px;}
+
+@media(max-width:760px){
+  .layout{flex-direction:column;}
+  .sidebar{width:100%;flex:none;height:auto;position:static;border-right:none;border-bottom:1px solid var(--line-2);}
+  .phone{width:100%;max-width:390px;}
+}

@@ -1,0 +1,19 @@
+# Excel temp/lock files
+~$*.xlsx
+~$*.xls
+*.tmp
+
+# OS
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editor
+.vscode/
+.idea/
